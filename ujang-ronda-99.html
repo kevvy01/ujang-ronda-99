@@ -1,0 +1,3500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujang Ronda 99 — Slot, Spaceman & Blackjack</title>
+<style>
+  :root{
+    --bg-deep:#1a0a14;
+    --bg-cab:#2b0f1f;
+    --chrome-1:#e8e3d8;
+    --chrome-2:#8c8478;
+    --neon-pink:#ff2e7e;
+    --neon-gold:#ffc145;
+    --neon-teal:#2ee6c5;
+    --felt:#3a0d1f;
+    --reel-bg:#0e0509;
+    --win-glow:#ffd76b;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%, #4a1530 0%, transparent 55%),
+      repeating-linear-gradient(45deg, #150810 0 2px, #1a0a14 2px 4px),
+      var(--bg-deep);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--chrome-1);
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+
+  /* ===== LAYOUT BARU ===== */
+  .app-container{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    width:100%;
+  }
+
+  /* Header di bagian atas */
+  .app-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 12px 20px;
+    background: rgba(26, 10, 20, 0.88);
+    border-bottom: 2px solid #4d1c33;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .header-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .sidebar-toggle-btn{
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    border:2px solid #4d1c33;
+    background: linear-gradient(180deg,#241019,#170a12);
+    color:var(--chrome-1);
+    font-size:20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 3px 0 #3a1426, 0 6px 10px rgba(0,0,0,0.4);
+    transition: filter 0.15s, transform 0.05s;
+  }
+  .sidebar-toggle-btn:active{ transform: translateY(1px); }
+  .sidebar-toggle-btn:hover{ border-color:var(--neon-teal); color:#fff; }
+
+  .header-title-wrap{
+    display:flex;
+    flex-direction:column;
+  }
+  .header-title{
+    font-family: 'Futura', 'Trebuchet MS', sans-serif;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size: 20px;
+    background: linear-gradient(180deg, #fff6da 0%, var(--neon-gold) 45%, #b9791a 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow: 0 0 10px rgba(255,193,69,0.3);
+    margin:0;
+    line-height:1.1;
+  }
+  .header-subtitle{
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color: var(--neon-teal);
+    opacity:0.9;
+    margin:2px 0 0 0;
+  }
+
+  /* Wallet di bagian kanan atas */
+  .wallet-bar-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .wallet-display-top{
+    background: #170a12;
+    border: 2px solid #4d1c33;
+    border-radius: 10px;
+    padding: 6px 16px;
+    text-align: center;
+    min-width: 140px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
+  }
+  .wallet-display-top .label{
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:8px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color: var(--neon-teal);
+    opacity:0.8;
+  }
+  .wallet-display-top .value{
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    font-weight:700;
+    color: var(--neon-gold);
+    line-height:1.2;
+  }
+  .wallet-actions-top{
+    display:flex;
+    gap:8px;
+  }
+  .wallet-actions-top .wallet-btn{
+    height:38px;
+    padding: 0 14px;
+    font-size:11px;
+    border-radius:8px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s, transform 0.05s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .wallet-actions-top .wallet-btn:active {
+    transform: translateY(1px);
+  }
+  .wallet-actions-top .topup-btn {
+    background: linear-gradient(180deg, var(--neon-teal), #1a9a83);
+    color: #072420;
+    border: 2px solid #1a9a83;
+    box-shadow: 0 3px 0 #0f5c4d, 0 4px 6px rgba(0,0,0,0.3);
+  }
+  .wallet-actions-top .topup-btn:hover {
+    border-color: var(--neon-teal);
+    color: #fff;
+    box-shadow: 0 3px 0 #0f5c4d, 0 0 10px rgba(46, 230, 197, 0.55);
+  }
+  .wallet-actions-top .topup-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0f5c4d, 0 2px 3px rgba(0,0,0,0.2);
+  }
+  .wallet-actions-top .withdraw-btn {
+    background: linear-gradient(180deg, var(--neon-gold), #b9791a);
+    color: #2b1500;
+    border: 2px solid #b9791a;
+    box-shadow: 0 3px 0 #8c5d13, 0 4px 6px rgba(0,0,0,0.3);
+  }
+  .wallet-actions-top .withdraw-btn:hover {
+    border-color: var(--neon-gold);
+    color: #fff;
+    box-shadow: 0 3px 0 #8c5d13, 0 0 10px rgba(255, 193, 69, 0.55);
+  }
+  .wallet-actions-top .withdraw-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #8c5d13, 0 2px 3px rgba(0,0,0,0.2);
+  }
+
+  /* Body Pembungkus (Sidebar + Konten) */
+  .app-body{
+    display:flex;
+    flex:1;
+    position:relative;
+    width:100%;
+  }
+
+  /* Sidebar Kiri */
+  .app-sidebar{
+    width: 200px;
+    background: rgba(20, 7, 15, 0.95);
+    border-right: 2px solid #4d1c33;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-right-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    flex-shrink:0;
+    z-index: 30;
+  }
+  .app-sidebar.collapsed{
+    width: 0;
+    padding: 16px 0;
+    border-right-width: 0;
+  }
+  .sidebar-nav-btn{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #4d1c33;
+    background: linear-gradient(180deg,#241019,#170a12);
+    color: var(--chrome-2);
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .sidebar-nav-btn:hover{
+    color: var(--chrome-1);
+    border-color: var(--chrome-2);
+  }
+  .sidebar-nav-btn.active{
+    background: radial-gradient(ellipse at 50% 0%, #ff5fa0 0%, var(--neon-pink) 55%, #b8104f 100%);
+    color: #fff;
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 14px rgba(255,46,126,0.45);
+  }
+  .sidebar-nav-btn .nav-icon{
+    font-size: 16px;
+  }
+
+  /* Konten Tengah Utama */
+  .app-content{
+    flex:1;
+    padding: 24px 14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow-y:auto;
+  }
+
+  /* Kabinet Split Screen Baru */
+  .cabinet{
+    width:100%;
+    max-width: 900px;
+    background:
+      linear-gradient(180deg, #3a1426 0%, var(--bg-cab) 18%, var(--bg-cab) 82%, #190810 100%);
+    border-radius: 26px;
+    padding: 22px;
+    border: 3px solid #4d1c33;
+    box-shadow:
+      0 0 0 6px #1a0a14,
+      0 0 0 9px var(--chrome-2),
+      0 25px 60px -10px rgba(0,0,0,0.7),
+      inset 0 2px 12px rgba(255,255,255,0.04);
+    position:relative;
+    margin: 0 auto;
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+  }
+
+  .cabinet-controls{
+    width:240px;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .cabinet-main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ===== KONTROL TARUHAN BARU ===== */
+  .bet-control-v2{
+    width:100%;
+    margin-bottom:12px;
+  }
+  .bet-label{
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color: var(--chrome-2);
+    margin-bottom:6px;
+    text-align:left;
+  }
+  .bet-input-row{
+    display:flex;
+    gap:6px;
+    width:100%;
+  }
+  .bet-num-input{
+    flex:1;
+    height:42px;
+    background:#170a12;
+    border:2px solid #4d1c33;
+    border-radius:10px;
+    color:var(--chrome-1);
+    padding:0 10px;
+    font-family:'Courier New', monospace;
+    font-size:14px;
+    font-weight:700;
+    width: 100px;
+  }
+  .bet-num-input:focus-visible{ outline:2px solid var(--neon-teal); }
+  .bet-max-btn{
+    height:42px;
+    padding:0 12px;
+    border-radius:10px;
+    border:2px solid #4d1c33;
+    background: linear-gradient(180deg,#241019,#170a12);
+    color:var(--neon-gold);
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:800;
+    font-size:11px;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    box-shadow: 0 2px 0 #3a1426, 0 4px 6px rgba(0,0,0,0.3);
+    transition: all 0.1s;
+  }
+  .bet-max-btn:hover{ border-color:var(--neon-gold); color:#fff; }
+  .bet-max-btn:active{ transform: translateY(1px); }
+
+  /* ===== SISA STYLING ORISINAL ===== */
+
+  .game-section{ display:none; width:100%; }
+  .game-section.active{ display:block; }
+
+  .bulb-row{
+    display:flex;
+    justify-content:space-between;
+    padding: 0 4px 12px;
+  }
+  .bulb{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--neon-gold);
+    box-shadow: 0 0 6px 2px rgba(255,193,69,0.7);
+    animation: blink 1.6s infinite;
+  }
+  .bulb:nth-child(odd){ animation-delay:0.4s; background:var(--neon-pink); box-shadow:0 0 6px 2px rgba(255,46,126,0.7); }
+  .bulb:nth-child(4n){ animation-delay:0.8s; background:var(--neon-teal); box-shadow:0 0 6px 2px rgba(46,230,197,0.7); }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .screen{
+    background: linear-gradient(180deg, #060103 0%, var(--reel-bg) 100%);
+    border-radius: 14px;
+    padding: 16px 14px;
+    border: 4px solid #5a4632;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.85), inset 0 0 0 2px #2a2018;
+    position:relative;
+    width: 100%;
+  }
+
+  .paytable-strip{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--chrome-2);
+    padding: 0 2px 10px;
+    border-bottom: 1px dashed #382a1f;
+    margin-bottom: 12px;
+  }
+  .paytable-strip span b{ color:var(--neon-gold); }
+
+  .reels{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    background: var(--felt);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.6);
+    position:relative;
+  }
+
+  .payline{
+    position:absolute;
+    left:6px; right:6px;
+    top:50%;
+    height:2px;
+    background: repeating-linear-gradient(90deg, var(--neon-pink) 0 8px, transparent 8px 14px);
+    transform: translateY(-50%);
+    opacity:0.55;
+    pointer-events:none;
+    z-index:3;
+  }
+
+  .reel-window{
+    position:relative;
+    height: 270px;
+    background: radial-gradient(ellipse at 50% 50%, #170a12 0%, #0a0408 100%);
+    border-radius: 8px;
+    overflow:hidden;
+    box-shadow: inset 0 8px 14px -6px rgba(0,0,0,0.8), inset 0 -8px 14px -6px rgba(0,0,0,0.8);
+    border: 2px solid #1f1018;
+  }
+
+  .reel-strip{
+    position:absolute;
+    left:0; right:0; top:0;
+    display:flex;
+    flex-direction:column;
+    will-change: transform;
+  }
+
+  .symbol{
+    height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:46px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+  }
+
+  .reel-window.win-flash{
+    animation: flash 0.35s steps(2) infinite;
+  }
+  @keyframes flash{
+    0%,100%{ box-shadow: inset 0 8px 14px -6px rgba(0,0,0,0.8), inset 0 -8px 14px -6px rgba(0,0,0,0.8), 0 0 18px 4px var(--win-glow); }
+    50%{ box-shadow: inset 0 8px 14px -6px rgba(0,0,0,0.8), inset 0 -8px 14px -6px rgba(0,0,0,0.8), 0 0 0 0 transparent; }
+  }
+
+  .message-bar{
+    margin-top: 14px;
+    text-align:center;
+    min-height: 30px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:700;
+    letter-spacing:1.5px;
+    font-size: 15px;
+    color: var(--chrome-1);
+    text-shadow: 0 0 8px rgba(255,255,255,0.15);
+    transition: color 0.2s;
+  }
+  .message-bar.win{ color: var(--win-glow); text-shadow: 0 0 12px var(--win-glow); }
+  .message-bar.jackpot{
+    color: var(--neon-gold);
+    text-shadow: 0 0 16px var(--neon-gold);
+    animation: pulse 0.5s infinite alternate;
+  }
+  @keyframes pulse{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
+
+  .dash{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:14px;
+  }
+  .meter{
+    flex:1;
+    background: linear-gradient(180deg, #0c0408, #1a0a14);
+    border: 2px solid #4d1c33;
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align:center;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .meter .label{
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color: var(--neon-teal);
+    opacity:0.8;
+  }
+  .meter .value{
+    font-family: 'Courier New', monospace;
+    font-size: 17px;
+    font-weight:700;
+    color: var(--neon-gold);
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+    line-height:1.2;
+  }
+
+  .spin-btn{
+    width:100%;
+    height:56px;
+    border-radius: 14px;
+    border:none;
+    background: radial-gradient(ellipse at 50% 0%, #ff5fa0 0%, var(--neon-pink) 55%, #b8104f 100%);
+    color:#fff;
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    box-shadow:
+      0 4px 0 #8c0a3c,
+      0 8px 14px rgba(0,0,0,0.45),
+      0 0 18px rgba(255,46,126,0.5);
+    transition: transform 0.05s, background 0.2s, box-shadow 0.2s;
+    margin-top:6px;
+  }
+  .spin-btn:hover{ filter:brightness(1.08); }
+  .spin-btn:active{ transform: translateY(3px); box-shadow: 0 1px 0 #8c0a3c, 0 3px 8px rgba(0,0,0,0.4); }
+  .spin-btn:disabled{
+    background: linear-gradient(180deg, #6b6b6b, #444);
+    box-shadow:none;
+    cursor:not-allowed;
+    color:#999;
+  }
+  .spin-btn.cashout-mode{
+    background: linear-gradient(180deg, var(--neon-teal), #1a9a83);
+    box-shadow: 0 4px 0 #0f5c4d, 0 8px 14px rgba(0,0,0,0.45), 0 0 18px rgba(46,230,197,0.5);
+    color:#072420;
+  }
+
+  .auto-controls{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:10px;
+    width: 100%;
+  }
+
+  #autoCountSelect, #plinkoAutoCountSelect{
+    width:100%;
+    height:42px;
+    border-radius:10px;
+    border: 2px solid #4d1c33;
+    background: linear-gradient(180deg,#241019,#170a12);
+    color: var(--chrome-1);
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    padding: 0 10px;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image: linear-gradient(180deg,#241019,#170a12),
+      linear-gradient(45deg, transparent 50%, var(--neon-teal) 50%),
+      linear-gradient(135deg, var(--neon-teal) 50%, transparent 50%);
+    background-position: 0 0, calc(100% - 18px) center, calc(100% - 13px) center;
+    background-size: 100% 100%, 6px 6px, 6px 6px;
+    background-repeat:no-repeat;
+  }
+  #autoCountSelect:focus-visible, #plinkoAutoCountSelect:focus-visible{ outline: 2px solid var(--neon-teal); outline-offset:2px; }
+
+  .auto-btn{
+    width:100%;
+    height:42px;
+    border-radius:10px;
+    border:none;
+    background: linear-gradient(180deg, var(--neon-teal), #1a9a83);
+    color:#072420;
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+    box-shadow: 0 3px 0 #0f5c4d, 0 6px 10px rgba(0,0,0,0.4);
+  }
+  .auto-btn:active{ transform: translateY(2px); box-shadow:none; }
+  .auto-btn.running{
+    background: linear-gradient(180deg, #ff6b6b, #b81e1e);
+    color:#fff;
+    box-shadow: 0 3px 0 #7a1414, 0 6px 10px rgba(0,0,0,0.4);
+    animation: autoPulse 1s infinite;
+  }
+  @keyframes autoPulse{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.18); } }
+  .auto-btn:disabled, #autoCountSelect:disabled, #plinkoAutoCountSelect:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+  }
+
+  .auto-status{
+    text-align:center;
+    min-height:18px;
+    margin-top:6px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    color: var(--neon-teal);
+    opacity:0.9;
+  }
+
+  .paytable-toggle{
+    display:block;
+    margin: 10px auto 0;
+    background:none;
+    border: 1px solid var(--chrome-2);
+    color: var(--chrome-2);
+    font-family:'Trebuchet MS', sans-serif;
+    font-size: 11px;
+    letter-spacing:1px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor:pointer;
+  }
+  .paytable-toggle:hover{ color:var(--chrome-1); border-color:var(--chrome-1); }
+
+  .paytable-panel{
+    margin-top:12px;
+    background: rgba(0,0,0,0.35);
+    border-radius:10px;
+    padding: 12px 14px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:12px;
+    display:none;
+  }
+  .paytable-panel.open{ display:block; }
+  .paytable-panel h4{
+    margin:0 0 8px;
+    color:var(--neon-teal);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .paytable-panel .row{
+    display:flex;
+    justify-content:space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .paytable-panel .row span:first-child{ font-size:18px; }
+  .paytable-panel .row span:last-child{ color: var(--neon-gold); font-weight:700; }
+
+  .footnote{
+    text-align:center;
+    margin-top:14px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:10px;
+    color: var(--chrome-2);
+    letter-spacing:0.5px;
+  }
+
+  /* ===== Spaceman ===== */
+  .sm-screen-wrap{ position:relative; }
+  .sm-canvas{
+    width:100%;
+    height:280px;
+    display:block;
+    border-radius:8px;
+    background: radial-gradient(ellipse at 50% 100%, #170a12 0%, #0a0408 100%);
+  }
+  .sm-multiplier-overlay{
+    position:absolute;
+    top:12px; left:0; right:0;
+    text-align:center;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:36px;
+    font-weight:800;
+    color: var(--neon-gold);
+    text-shadow: 0 0 16px rgba(255,193,69,0.6);
+    pointer-events:none;
+  }
+  .sm-multiplier-overlay.crashed{
+    color:#ff5252;
+    text-shadow: 0 0 16px rgba(255,82,82,0.7);
+  }
+  .sm-status{
+    position:absolute;
+    bottom:10px; left:0; right:0;
+    text-align:center;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:11px;
+    letter-spacing:0.5px;
+    color: var(--neon-teal);
+    padding:0 10px;
+  }
+  .sm-history{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:10px 2px 2px;
+    border-top: 1px dashed #382a1f;
+    margin-top:10px;
+  }
+  .sm-chip{
+    flex-shrink:0;
+    padding:4px 9px;
+    border-radius:20px;
+    font-family:'Courier New', monospace;
+    font-size:11px;
+    font-weight:700;
+    background:#170a12;
+    border:1px solid #382a1f;
+  }
+  .sm-chip.low{ color:#ff7a7a; }
+  .sm-chip.mid{ color: var(--neon-teal); }
+  .sm-chip.high{ color: var(--neon-gold); }
+
+  .sm-auto-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:11px;
+    letter-spacing:0.5px;
+    color:var(--chrome-2);
+  }
+  .sm-auto-row label{ display:flex; align-items:center; gap:6px; }
+  .sm-auto-row input[type="checkbox"]{ width:15px; height:15px; accent-color: var(--neon-teal); }
+  .sm-auto-row input[type="number"]{
+    width:60px;
+    background:#170a12;
+    border:2px solid #4d1c33;
+    border-radius:8px;
+    color:var(--chrome-1);
+    padding:5px 6px;
+    font-family:'Courier New', monospace;
+    font-size:12px;
+  }
+
+  /* ===== Blackjack ===== */
+  .bj-table{
+    background: var(--felt);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.6);
+    min-height:280px;
+  }
+  .bj-row-label{
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color: var(--neon-teal);
+    opacity:0.85;
+    margin-bottom:6px;
+  }
+  .bj-hand{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    min-height:86px;
+    margin-bottom:12px;
+  }
+  .card{
+    width:58px; height:84px;
+    border-radius:6px;
+    background: linear-gradient(180deg,#fdfaf2,var(--chrome-1));
+    color:#1a0a14;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:6px 7px;
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    position:relative;
+    animation: cardDeal 0.25s ease-out;
+  }
+  @keyframes cardDeal{ from{ transform:translateY(-16px) scale(0.92); opacity:0; } to{ transform:translateY(0) scale(1); opacity:1; } }
+  .card.red{ color:#c81d4f; }
+  .card .suit-bottom{ align-self:flex-end; transform:rotate(180deg); }
+  .card.back{
+    background: repeating-linear-gradient(45deg, var(--neon-pink) 0 6px, var(--bg-cab) 6px 12px);
+    align-items:center;
+    justify-content:center;
+    color: var(--neon-gold);
+    font-size:9px;
+    letter-spacing:1px;
+    text-align:center;
+  }
+  .bj-total{
+    font-family:'Courier New', monospace;
+    font-size:13px;
+    color: var(--chrome-1);
+  }
+  .bj-total b{ color:var(--neon-gold); }
+  .bj-actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+  }
+  .bj-actions button{
+    flex:1;
+    height:44px;
+    border-radius:10px;
+    border:none;
+    font-family:'Trebuchet MS', sans-serif;
+    font-weight:800;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.4), 0 6px 10px rgba(0,0,0,0.35);
+  }
+  .bj-actions button:active{ transform: translateY(2px); box-shadow:none; }
+  .bj-actions button:disabled{ opacity:0.4; cursor:not-allowed; box-shadow:none; }
+  .bj-hit{ background: linear-gradient(180deg, var(--neon-teal), #1a9a83); color:#072420; }
+  .bj-stand{ background: linear-gradient(180deg,#ff6b6b,#b81e1e); color:#fff; }
+  .bj-double{ background: linear-gradient(180deg, var(--neon-gold), #b9791a); color:#2b1500; }
+
+  @media (prefers-reduced-motion: reduce){
+    .bulb{ animation:none; }
+    .message-bar.jackpot{ animation:none; }
+    .auto-btn.running{ animation:none; }
+    .card{ animation:none; }
+  }
+
+  .plinko-canvas{
+    width:100%;
+    height:380px;
+    display:block;
+    border-radius:8px;
+    background: radial-gradient(ellipse at 50% 100%, #170a12 0%, #0a0408 100%);
+  }
+
+  .config-row{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:10px;
+    width: 100%;
+  }
+  .config-select{
+    width:100%;
+    height:42px;
+    border-radius:10px;
+    border: 2px solid #4d1c33;
+    background: linear-gradient(180deg,#241019,#170a12);
+    color: var(--chrome-1);
+    font-family:'Trebuchet MS', sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    padding: 0 10px;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image: linear-gradient(180deg,#241019,#170a12),
+      linear-gradient(45deg, transparent 50%, var(--neon-teal) 50%),
+      linear-gradient(135deg, var(--neon-teal) 50%, transparent 50%);
+    background-position: 0 0, calc(100% - 18px) center, calc(100% - 13px) center;
+    background-size: 100% 100%, 6px 6px, 6px 6px;
+    background-repeat:no-repeat;
+  }
+  .config-select:focus-visible{ outline: 2px solid var(--neon-teal); outline-offset:2px; }
+  .config-select:disabled{ opacity:0.5; cursor:not-allowed; }
+
+  /* ===== Mines ===== */
+  .mines-grid-wrap{
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .mines-grid{
+    display:grid;
+    gap:8px;
+    width:100%;
+    max-width:320px;
+    aspect-ratio:1;
+  }
+  .mines-tile{
+    background: linear-gradient(135deg, #3a1426, #1a0a14);
+    border: 2px solid #4d1c33;
+    border-radius: 8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.05);
+    transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    user-select:none;
+  }
+  .mines-tile:hover:not(.revealed):not(.disabled){
+    border-color: var(--neon-teal);
+    box-shadow: 0 0 10px rgba(46,230,197,0.35);
+    transform: translateY(-2px);
+  }
+  .mines-tile:active:not(.revealed):not(.disabled){
+    transform: translateY(0);
+  }
+  .mines-tile.revealed-diamond{
+    background: radial-gradient(circle, #1a3a32 0%, #0c1f1b 100%);
+    border-color: var(--neon-teal);
+    color: #fff;
+    cursor: default;
+    animation: tilePop 0.25s ease-out;
+  }
+  .mines-tile.revealed-bomb{
+    background: radial-gradient(circle, #4a1525 0%, #1f070e 100%);
+    border-color: var(--neon-pink);
+    color: #fff;
+    cursor: default;
+    animation: tileExplode 0.3s ease-out;
+  }
+  .mines-tile.revealed-mine-hidden{
+    opacity: 0.55;
+    background: #220b15;
+    border-color: #381222;
+    cursor: default;
+  }
+  .screen.shake{
+    animation: shakeAnim 0.3s ease-in-out;
+  }
+  @keyframes tilePop{
+    0%{ transform:scale(0.8); opacity:0; }
+    50%{ transform:scale(1.1); }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  @keyframes tileExplode{
+    0%{ transform:scale(0.8); filter:brightness(2); }
+    40%{ transform:scale(1.18); }
+    100%{ transform:scale(1); }
+  }
+  @keyframes shakeAnim{
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  /* Responsif */
+  @media (max-width:860px){
+    .cabinet{
+      flex-direction:column;
+      max-width: 500px;
+      padding: 16px;
+    }
+    .cabinet-controls{
+      width:100%;
+    }
+    .app-sidebar{
+      position: absolute;
+      top: 68px;
+      bottom: 0;
+      left: 0;
+      box-shadow: 10px 0 20px rgba(0,0,0,0.5);
+    }
+  }
+
+  @media (max-width:420px){
+    .reel-window{ height:210px; }
+    .symbol{ height:70px; font-size:36px; }
+    .sm-canvas{ height:170px; }
+    .sm-multiplier-overlay{ font-size:26px; }
+    .card{ width:42px; height:60px; font-size:11px; }
+    .plinko-canvas{ height:260px; }
+    .mines-grid{ max-width:240px; }
+  }
+
+  /* ===== STYLE MODAL BERSAMA (TAMPILAN SENDIRI) ===== */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 4, 8, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-box {
+    background: linear-gradient(180deg, #2b0f1f 0%, var(--bg-cab) 100%);
+    border: 3px solid #4d1c33;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 460px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 
+      0 0 0 4px #1a0a14,
+      0 0 20px rgba(255, 46, 126, 0.3),
+      0 15px 35px rgba(0, 0, 0, 0.7);
+    transform: scale(0.85);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow-y: auto;
+    max-height: 90vh;
+  }
+  .modal-overlay.open .modal-box {
+    transform: scale(1);
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--chrome-2);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .modal-close:hover {
+    color: var(--neon-pink);
+  }
+  .modal-title {
+    font-family: 'Futura', 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff6da;
+    background: linear-gradient(180deg, #fff6da, var(--neon-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 8px 0;
+    text-align: center;
+  }
+  .modal-disclaimer {
+    font-size: 9px;
+    line-height: 1.4;
+    color: var(--chrome-2);
+    opacity: 0.85;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+  .modal-subtitle {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--neon-teal);
+    margin: 14px 0 8px 0;
+    font-weight: bold;
+  }
+  .amount-grid, .bank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .amount-chip, .bank-chip {
+    background: linear-gradient(180deg, #241019, #170a12);
+    border: 2px solid #4d1c33;
+    border-radius: 8px;
+    color: var(--chrome-1);
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  .amount-chip:hover, .bank-chip:hover {
+    border-color: var(--neon-teal);
+    color: #fff;
+  }
+  .amount-chip.selected, .bank-chip.selected {
+    background: radial-gradient(ellipse at 50% 0%, #ff5fa0 0%, var(--neon-pink) 55%, #b8104f 100%);
+    border-color: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 46, 126, 0.4);
+  }
+  .custom-amount-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .custom-amount-row label {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 10px;
+    color: var(--chrome-2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .custom-amount-input-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .custom-amount-input-row input {
+    flex: 1;
+    height: 42px;
+    background: #170a12;
+    border: 2px solid #4d1c33;
+    border-radius: 10px;
+    color: var(--chrome-1);
+    padding: 0 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .custom-amount-input-row input:focus {
+    outline: 2px solid var(--neon-teal);
+  }
+  .confirm-btn {
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--neon-teal), #1a9a83);
+    color: #072420;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0f5c4d, 0 6px 10px rgba(0, 0, 0, 0.4);
+    transition: all 0.1s;
+  }
+  .confirm-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .confirm-btn.full-width {
+    width: 100%;
+  }
+  .modal-feedback {
+    margin-top: 14px;
+    text-align: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 12px;
+    min-height: 18px;
+    font-weight: bold;
+  }
+  .modal-feedback.error {
+    color: #ff5252;
+  }
+  .modal-feedback.success {
+    color: var(--neon-teal);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-left">
+      <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Navigasi">☰</button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Ujang Ronda 99</h1>
+        <div class="header-subtitle">★ Slot • Spaceman • Blackjack • Plinko • Mines ★</div>
+      </div>
+    </div>
+    <div class="wallet-bar-top">
+      <div class="wallet-display-top">
+        <div class="label">Kredit Anda</div>
+        <div class="value credit-display" id="creditValueGlobal">Rp1.000.000</div>
+      </div>
+      <div class="wallet-actions-top">
+        <button type="button" class="wallet-btn topup-btn" id="openTopupBtn">💰 Top Up</button>
+        <button type="button" class="wallet-btn withdraw-btn" id="openWithdrawBtn">🏦 Cairkan</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="app-sidebar" id="appSidebar">
+      <button type="button" class="sidebar-nav-btn active" data-game="slot" role="tab" aria-selected="true">
+        <span class="nav-icon">🎰</span>Slot
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-game="spaceman" role="tab" aria-selected="false">
+        <span class="nav-icon">🚀</span>Spaceman
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-game="blackjack" role="tab" aria-selected="false">
+        <span class="nav-icon">🃏</span>Blackjack
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-game="plinko" role="tab" aria-selected="false">
+        <span class="nav-icon">🔺</span>Plinko
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-game="mines" role="tab" aria-selected="false">
+        <span class="nav-icon">💣</span>Mines
+      </button>
+    </aside>
+
+    <main class="app-content">
+
+  <!-- ===================== SLOT ===================== -->
+  <section class="game-section active" id="gameSlot">
+    <div class="cabinet">
+      <div class="cabinet-controls">
+        <div class="bet-control-v2">
+          <div class="bet-label">Taruhan (Min Rp10.000)</div>
+          <div class="bet-input-row">
+            <input type="number" class="bet-num-input" value="10000" min="10000" max="100000" step="5000" id="slotBetInput" aria-label="Taruhan">
+            <button type="button" class="bet-max-btn" id="slotBetMaxBtn">MAX</button>
+          </div>
+        </div>
+        <button class="spin-btn" id="spinBtn">PUTAR</button>
+
+        <div class="auto-controls">
+          <select id="autoCountSelect" aria-label="Jumlah putaran otomatis">
+            <option value="10">Auto 10×</option>
+            <option value="25">Auto 25×</option>
+            <option value="50">Auto 50×</option>
+            <option value="infinite">Sampai kredit habis</option>
+          </select>
+          <button class="auto-btn" id="autoBtn">MULAI AUTO</button>
+        </div>
+        <div class="auto-status" id="autoStatus"></div>
+      </div>
+
+      <div class="cabinet-main">
+        <div class="bulb-row" id="bulbRowSlot"></div>
+
+        <div class="screen">
+          <div class="paytable-strip">
+            <span>7️⃣7️⃣7️⃣ <b>= 50×</b></span>
+            <span>🔔🔔🔔 <b>= 20×</b></span>
+            <span>🍒🍒🍒 <b>= 10×</b></span>
+            <span>any 2 🍒 <b>= 2×</b></span>
+          </div>
+
+          <div class="reels" id="reels">
+            <div class="payline"></div>
+            <div class="reel-window"><div class="reel-strip" id="strip0"></div></div>
+            <div class="reel-window"><div class="reel-strip" id="strip1"></div></div>
+            <div class="reel-window"><div class="reel-strip" id="strip2"></div></div>
+          </div>
+
+          <div class="message-bar" id="message">Tarik tuas untuk mulai bermain</div>
+        </div>
+
+        <div class="dash">
+          <div class="meter">
+            <div class="label">Kredit</div>
+            <div class="value credit-display" id="creditValue">Rp1.000.000</div>
+          </div>
+          <div class="meter">
+            <div class="label">Menang Terakhir</div>
+            <div class="value" id="lastWinValue">Rp0</div>
+          </div>
+        </div>
+
+        <button class="paytable-toggle" id="paytableToggle">Lihat tabel pembayaran lengkap</button>
+        <div class="paytable-panel" id="paytablePanel">
+          <h4>Tabel Pembayaran</h4>
+          <div class="row"><span>7️⃣ 7️⃣ 7️⃣</span><span>50× taruhan (JACKPOT)</span></div>
+          <div class="row"><span>🔔 🔔 🔔</span><span>20× taruhan</span></div>
+          <div class="row"><span>⭐ ⭐ ⭐</span><span>15× taruhan</span></div>
+          <div class="row"><span>🍇 🍇 🍇</span><span>12× taruhan</span></div>
+          <div class="row"><span>🍒 🍒 🍒</span><span>10× taruhan</span></div>
+          <div class="row"><span>🍋 🍋 🍋</span><span>8× taruhan</span></div>
+          <div class="row"><span>Dua simbol 🍒 sama</span><span>2× taruhan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPACEMAN ===================== -->
+  <section class="game-section" id="gameSpaceman">
+    <div class="cabinet">
+      <div class="cabinet-controls">
+        <div class="bet-control-v2">
+          <div class="bet-label">Taruhan (Min Rp10.000)</div>
+          <div class="bet-input-row">
+            <input type="number" class="bet-num-input" value="10000" min="10000" max="100000" step="5000" id="smBetInput" aria-label="Taruhan">
+            <button type="button" class="bet-max-btn" id="smBetMaxBtn">MAX</button>
+          </div>
+        </div>
+        <button class="spin-btn" id="smActionBtn">PASANG TARUHAN</button>
+
+        <div class="sm-auto-row">
+          <label><input type="checkbox" id="smAutoToggle"> Auto ambil untung di</label>
+          <input type="number" id="smAutoTarget" min="1.1" step="0.1" value="2.0">x
+        </div>
+      </div>
+
+      <div class="cabinet-main">
+        <div class="bulb-row" id="bulbRowSpaceman"></div>
+
+        <div class="screen">
+          <div class="sm-screen-wrap">
+            <canvas class="sm-canvas" id="smCanvas" width="600" height="280"></canvas>
+            <div class="sm-multiplier-overlay" id="smMultiplierOverlay">1.00x</div>
+            <div class="sm-status" id="smStatus">Menyiapkan putaran…</div>
+          </div>
+          <div class="sm-history" id="smHistory"></div>
+        </div>
+
+        <div class="dash">
+          <div class="meter">
+            <div class="label">Kredit</div>
+            <div class="value credit-display" id="smCreditValue">Rp1.000.000</div>
+          </div>
+          <div class="meter">
+            <div class="label">Menang Terakhir</div>
+            <div class="value" id="smLastWinValue">Rp0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLACKJACK ===================== -->
+  <section class="game-section" id="gameBlackjack">
+    <div class="cabinet">
+      <div class="cabinet-controls">
+        <div class="bet-control-v2">
+          <div class="bet-label">Taruhan (Min Rp10.000)</div>
+          <div class="bet-input-row">
+            <input type="number" class="bet-num-input" value="10000" min="10000" max="100000" step="5000" id="bjBetInput" aria-label="Taruhan">
+            <button type="button" class="bet-max-btn" id="bjBetMaxBtn">MAX</button>
+          </div>
+        </div>
+        <button class="spin-btn" id="bjDealBtn">BAGIKAN</button>
+
+        <div class="bj-actions" id="bjActions" style="display:none; flex-direction:column; gap:8px; margin-top:8px; width:100%;">
+          <button class="bj-hit" id="bjHitBtn">Ambil Kartu</button>
+          <button class="bj-stand" id="bjStandBtn">Berhenti</button>
+          <button class="bj-double" id="bjDoubleBtn">Gandakan</button>
+        </div>
+      </div>
+
+      <div class="cabinet-main">
+        <div class="bulb-row" id="bulbRowBlackjack"></div>
+
+        <div class="screen">
+          <div class="bj-table">
+            <div class="bj-row-label">Dealer</div>
+            <div class="bj-hand" id="bjDealerHand"></div>
+            <div class="bj-total" id="bjDealerTotal">Total: —</div>
+
+            <div class="bj-row-label" style="margin-top:12px;">Anda</div>
+            <div class="bj-hand" id="bjPlayerHand"></div>
+            <div class="bj-total" id="bjPlayerTotal">Total: —</div>
+          </div>
+
+          <div class="message-bar" id="bjMessage">Pasang taruhan, lalu tekan BAGIKAN</div>
+        </div>
+
+        <div class="dash">
+          <div class="meter">
+            <div class="label">Kredit</div>
+            <div class="value credit-display" id="bjCreditValue">Rp1.000.000</div>
+          </div>
+          <div class="meter">
+            <div class="label">Menang Terakhir</div>
+            <div class="value" id="bjLastWinValue">Rp0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLINKO ===================== -->
+  <section class="game-section" id="gamePlinko">
+    <div class="cabinet">
+      <div class="cabinet-controls">
+        <div class="bet-control-v2">
+          <div class="bet-label">Taruhan (Min Rp10.000)</div>
+          <div class="bet-input-row">
+            <input type="number" class="bet-num-input" value="10000" min="10000" max="100000" step="5000" id="plinkoBetInput" aria-label="Taruhan">
+            <button type="button" class="bet-max-btn" id="plinkoBetMaxBtn">MAX</button>
+          </div>
+        </div>
+        <button class="spin-btn" id="plinkoActionBtn">LEPAS BOLA</button>
+
+        <div class="config-row">
+          <select class="config-select" id="plinkoRiskSelect" aria-label="Tingkat Risiko">
+            <option value="low">Risiko: Rendah</option>
+            <option value="medium" selected>Risiko: Sedang</option>
+            <option value="high">Risiko: Tinggi</option>
+          </select>
+          <select class="config-select" id="plinkoRowsSelect" aria-label="Jumlah Baris">
+            <option value="8" selected>8 Baris</option>
+            <option value="9">9 Baris</option>
+            <option value="10">10 Baris</option>
+            <option value="11">11 Baris</option>
+            <option value="12">12 Baris</option>
+            <option value="13">13 Baris</option>
+            <option value="14">14 Baris</option>
+            <option value="15">15 Baris</option>
+            <option value="16">16 Baris</option>
+          </select>
+        </div>
+
+        <div class="auto-controls">
+          <select id="plinkoAutoCountSelect" aria-label="Jumlah putaran otomatis">
+            <option value="10">Auto 10×</option>
+            <option value="25">Auto 25×</option>
+            <option value="50">Auto 50×</option>
+            <option value="infinite">Sampai kredit habis</option>
+          </select>
+          <button class="auto-btn" id="plinkoAutoBtn">MULAI AUTO</button>
+        </div>
+        <div class="auto-status" id="plinkoAutoStatus"></div>
+      </div>
+
+      <div class="cabinet-main">
+        <div class="bulb-row" id="bulbRowPlinko"></div>
+
+        <div class="screen">
+          <canvas class="plinko-canvas" id="plinkoCanvas" width="600" height="450"></canvas>
+          <div class="message-bar" id="plinkoMessage">Lepaskan bola untuk mulai bermain</div>
+        </div>
+
+        <div class="dash">
+          <div class="meter">
+            <div class="label">Kredit</div>
+            <div class="value credit-display" id="plinkoCreditValue">Rp1.000.000</div>
+          </div>
+          <div class="meter">
+            <div class="label">Menang Terakhir</div>
+            <div class="value" id="plinkoLastWinValue">Rp0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MINES ===================== -->
+  <section class="game-section" id="gameMines">
+    <div class="cabinet">
+      <div class="cabinet-controls">
+        <div class="bet-control-v2">
+          <div class="bet-label">Taruhan (Min Rp10.000)</div>
+          <div class="bet-input-row">
+            <input type="number" class="bet-num-input" value="10000" min="10000" max="100000" step="5000" id="minesBetInput" aria-label="Taruhan">
+            <button type="button" class="bet-max-btn" id="minesBetMaxBtn">MAX</button>
+          </div>
+        </div>
+        <button class="spin-btn" id="minesActionBtn">PASANG TARUHAN</button>
+
+        <div class="config-row">
+          <select class="config-select" id="minesGridSelect" aria-label="Ukuran Grid">
+            <option value="3">Grid: 3x3</option>
+            <option value="4">Grid: 4x4</option>
+            <option value="5" selected>Grid: 5x5</option>
+          </select>
+          <select class="config-select" id="minesBombSelect" aria-label="Jumlah Ranjau">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <div class="cabinet-main">
+        <div class="bulb-row" id="bulbRowMines"></div>
+
+        <div class="screen" id="minesScreen">
+          <div class="mines-grid-wrap">
+            <div class="mines-grid" id="minesGrid"></div>
+          </div>
+          <div class="message-bar" id="minesMessage">Pilih ukuran grid & bom, lalu pasang taruhan</div>
+        </div>
+
+        <div class="dash">
+          <div class="meter">
+            <div class="label">Kredit</div>
+            <div class="value credit-display" id="minesCreditValue">Rp1.000.000</div>
+          </div>
+          <div class="meter">
+            <div class="label">Menang Terakhir</div>
+            <div class="value" id="minesLastWinValue">Rp0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footnote">Permainan ini hanya untuk hiburan — tidak ada uang asli yang dipertaruhkan.</div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODAL TOP UP ===================== -->
+<div class="modal-overlay" id="topupOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeTopupBtn" aria-label="Tutup">×</button>
+    <h3 class="modal-title">💰 Top Up Kredit</h3>
+    <p class="modal-disclaimer">Fitur ini fiksi dan hanya untuk hiburan: Top Up hanya menambah angka kredit permainan secara lokal di perangkat Anda. Tidak ada uang asli, pembayaran, atau transaksi sungguhan yang terjadi.</p>
+
+    <!-- STEP 1: CHOOSE AMOUNT -->
+    <div id="topupStep1">
+      <div class="modal-subtitle">Pilih Nominal</div>
+      <div class="amount-grid" id="topupAmountGrid">
+        <button type="button" class="amount-chip" data-amount="10000">Rp10.000</button>
+        <button type="button" class="amount-chip" data-amount="50000">Rp50.000</button>
+        <button type="button" class="amount-chip" data-amount="100000">Rp100.000</button>
+        <button type="button" class="amount-chip" data-amount="1000000">Rp1.000.000</button>
+        <button type="button" class="amount-chip" data-amount="10000000">Rp10.000.000</button>
+        <button type="button" class="amount-chip" data-amount="100000000">Rp100.000.000</button>
+      </div>
+
+      <div class="custom-amount-row">
+        <label for="topupCustomInput">Atau nominal sendiri (minimal Rp10.000)</label>
+        <div class="custom-amount-input-row">
+          <input type="number" id="topupCustomInput" min="10000" step="1000" placeholder="Contoh: 25000">
+        </div>
+      </div>
+
+      <button type="button" class="confirm-btn full-width" id="topupNextBtn" style="margin-top:20px;">Lanjutkan</button>
+    </div>
+
+    <!-- STEP 2: ENTER PASSCODE -->
+    <div id="topupStep2" style="display: none;">
+      <div class="modal-subtitle" style="text-align: center; font-size: 14px; margin-bottom: 20px; font-family: 'Courier New', monospace; color: var(--neon-gold);">
+        Nominal Top Up: <span id="topupTargetAmount">Rp0</span>
+      </div>
+      <div class="custom-amount-row">
+        <label for="topupVoucherInput">Masukkan Kode Voucher</label>
+        <div class="custom-amount-input-row" style="margin-top: 8px;">
+          <input type="text" id="topupVoucherInput" placeholder="Kode voucher" style="width: 100%; height: 42px; background: #170a12; border: 2px solid #4d1c33; border-radius: 10px; color: var(--chrome-1); padding: 0 10px; font-family: 'Trebuchet MS', sans-serif; font-size: 14px;">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 24px;">
+        <button type="button" class="confirm-btn" id="topupBackBtn" style="flex: 1; background: linear-gradient(180deg, #4d1c33, #170a12); color: var(--chrome-2); border: 2px solid #4d1c33; box-shadow: 0 3px 0 #3a1426, 0 6px 10px rgba(0,0,0,0.4);">Kembali</button>
+        <button type="button" class="confirm-btn" id="topupConfirmBtn" style="flex: 1;">Top Up</button>
+      </div>
+    </div>
+
+    <div class="modal-feedback" id="topupFeedback"></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL CAIRKAN DANA ===================== -->
+<div class="modal-overlay" id="withdrawOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeWithdrawBtn" aria-label="Tutup">×</button>
+    <h3 class="modal-title">🏦 Cairkan Dana</h3>
+    <p class="modal-disclaimer">Fitur ini fiksi dan hanya untuk hiburan: Cairkan Dana hanya mengurangi angka kredit permainan secara lokal di perangkat Anda. Tidak ada dana sungguhan yang dikirim ke bank atau e-wallet manapun.</p>
+
+    <div class="modal-subtitle">Pilih Bank / E-Wallet Tujuan</div>
+    <div class="bank-grid" id="bankGrid">
+      <button type="button" class="bank-chip" data-bank="BCA">BCA</button>
+      <button type="button" class="bank-chip" data-bank="BRI">BRI</button>
+      <button type="button" class="bank-chip" data-bank="BNI">BNI</button>
+      <button type="button" class="bank-chip" data-bank="Mandiri">Mandiri</button>
+      <button type="button" class="bank-chip" data-bank="GoPay">GoPay</button>
+      <button type="button" class="bank-chip" data-bank="OVO">OVO</button>
+    </div>
+
+    <div class="modal-subtitle">Pilih Nominal</div>
+    <div class="amount-grid" id="withdrawAmountGrid">
+      <button type="button" class="amount-chip" data-amount="50000">Rp50.000</button>
+      <button type="button" class="amount-chip" data-amount="100000">Rp100.000</button>
+      <button type="button" class="amount-chip" data-amount="500000">Rp500.000</button>
+      <button type="button" class="amount-chip" data-amount="1000000">Rp1.000.000</button>
+    </div>
+
+    <div class="custom-amount-row">
+      <label for="withdrawCustomInput">Atau nominal sendiri (minimal Rp10.000, maksimal saldo Anda)</label>
+      <div class="custom-amount-input-row">
+        <input type="number" id="withdrawCustomInput" min="10000" step="1000" placeholder="Contoh: 75000">
+      </div>
+    </div>
+
+    <button type="button" class="confirm-btn full-width" id="withdrawConfirmBtn">Cairkan Sekarang</button>
+    <div class="modal-feedback" id="withdrawFeedback"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ====================================================================
+  // DOMPET BERSAMA — kredit dibagi oleh ketiga game (Slot, Spaceman, BJ)
+  // ====================================================================
+  window.UR99 = { credit: 1000000 };
+
+  window.formatRupiah = function(n){
+    n = Math.round(n || 0);
+    return 'Rp' + n.toLocaleString('id-ID');
+  };
+
+  window.renderAllCredits = function(){
+    var nodes = document.querySelectorAll('.credit-display');
+    for (var i=0;i<nodes.length;i++){ nodes[i].textContent = window.formatRupiah(window.UR99.credit); }
+  };
+
+  function buildBulbRow(id, count){
+    var row = document.getElementById(id);
+    if (!row) return;
+    for (var i=0;i<count;i++){
+      var b = document.createElement('div');
+      b.className = 'bulb';
+      row.appendChild(b);
+    }
+  }
+  buildBulbRow('bulbRowSlot', 14);
+  buildBulbRow('bulbRowSpaceman', 14);
+  buildBulbRow('bulbRowBlackjack', 14);
+  buildBulbRow('bulbRowPlinko', 14);
+  buildBulbRow('bulbRowMines', 14);
+
+  // ====================================================================
+  // NAVIGASI ANTAR GAME & SIDEBAR TOGGLE
+  // ====================================================================
+  var navButtons = document.querySelectorAll('.sidebar-nav-btn');
+  var gameSections = {
+    slot: document.getElementById('gameSlot'),
+    spaceman: document.getElementById('gameSpaceman'),
+    blackjack: document.getElementById('gameBlackjack'),
+    plinko: document.getElementById('gamePlinko'),
+    mines: document.getElementById('gameMines')
+  };
+  for (var n=0;n<navButtons.length;n++){
+    navButtons[n].addEventListener('click', function(){
+      var target = this.getAttribute('data-game');
+      for (var m=0;m<navButtons.length;m++){
+        navButtons[m].classList.remove('active');
+        navButtons[m].setAttribute('aria-selected','false');
+      }
+      this.classList.add('active');
+      this.setAttribute('aria-selected','true');
+      Object.keys(gameSections).forEach(function(key){
+        gameSections[key].classList.toggle('active', key === target);
+      });
+      // Trigger canvas resize or initial draw if active game is Plinko
+      if (target === 'plinko' && window.triggerPlinkoResize) {
+        window.triggerPlinkoResize();
+      }
+    });
+  }
+
+  // Toggle Sidebar
+  var toggleBtn = document.getElementById('sidebarToggleBtn');
+  var sidebar = document.getElementById('appSidebar');
+  if (toggleBtn && sidebar) {
+    toggleBtn.addEventListener('click', function(){
+      sidebar.classList.toggle('collapsed');
+    });
+  }
+
+  window.renderAllCredits();
+})();
+</script>
+
+<!-- ===================== LOGIKA TOP UP & CAIRKAN DANA (SIMULASI) ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var TOPUP_MIN = 10000;
+  var WITHDRAW_MIN = 10000;
+
+  function openModal(overlay){ overlay.classList.add('open'); }
+  function closeModal(overlay){ overlay.classList.remove('open'); }
+
+  // ---- Top Up ----
+  var topupOverlay = document.getElementById('topupOverlay');
+  var openTopupBtn = document.getElementById('openTopupBtn');
+  var closeTopupBtn = document.getElementById('closeTopupBtn');
+  var topupAmountGrid = document.getElementById('topupAmountGrid');
+  var topupCustomInput = document.getElementById('topupCustomInput');
+  var topupNextBtn = document.getElementById('topupNextBtn');
+  var topupConfirmBtn = document.getElementById('topupConfirmBtn');
+  var topupBackBtn = document.getElementById('topupBackBtn');
+  var topupVoucherInput = document.getElementById('topupVoucherInput');
+  var topupTargetAmountEl = document.getElementById('topupTargetAmount');
+  var topupStep1 = document.getElementById('topupStep1');
+  var topupStep2 = document.getElementById('topupStep2');
+  var topupFeedback = document.getElementById('topupFeedback');
+
+  var selectedTopupAmount = 0;
+
+  function resetTopupModal() {
+    selectedTopupAmount = 0;
+    topupCustomInput.value = '';
+    topupVoucherInput.value = '';
+    topupFeedback.textContent = '';
+    topupFeedback.className = 'modal-feedback';
+    
+    var chips = topupAmountGrid.querySelectorAll('.amount-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.remove('selected');
+    }
+    
+    topupStep1.style.display = 'block';
+    topupStep2.style.display = 'none';
+  }
+
+  openTopupBtn.addEventListener('click', function(){
+    resetTopupModal();
+    openModal(topupOverlay);
+  });
+  closeTopupBtn.addEventListener('click', function(){ closeModal(topupOverlay); });
+  topupOverlay.addEventListener('click', function(e){ if (e.target === topupOverlay) closeModal(topupOverlay); });
+
+  topupAmountGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('.amount-chip');
+    if (!btn) return;
+    
+    var chips = topupAmountGrid.querySelectorAll('.amount-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.remove('selected');
+    }
+    btn.classList.add('selected');
+    
+    selectedTopupAmount = parseInt(btn.getAttribute('data-amount'), 10);
+    topupCustomInput.value = '';
+    topupFeedback.textContent = '';
+  });
+
+  topupCustomInput.addEventListener('input', function(){
+    var chips = topupAmountGrid.querySelectorAll('.amount-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.remove('selected');
+    }
+    selectedTopupAmount = 0;
+    topupFeedback.textContent = '';
+  });
+
+  topupNextBtn.addEventListener('click', function(){
+    var amount = selectedTopupAmount;
+    if (topupCustomInput.value) {
+      amount = parseInt(topupCustomInput.value, 10);
+    }
+    
+    if (!amount || isNaN(amount) || amount < TOPUP_MIN) {
+      topupFeedback.textContent = 'Nominal Top Up minimal ' + window.formatRupiah(TOPUP_MIN) + '.';
+      topupFeedback.className = 'modal-feedback error';
+      return;
+    }
+    
+    selectedTopupAmount = amount;
+    topupTargetAmountEl.textContent = window.formatRupiah(amount);
+    
+    topupStep1.style.display = 'none';
+    topupStep2.style.display = 'block';
+    topupFeedback.textContent = '';
+  });
+
+  topupBackBtn.addEventListener('click', function(){
+    topupStep1.style.display = 'block';
+    topupStep2.style.display = 'none';
+    topupVoucherInput.value = '';
+    topupFeedback.textContent = '';
+  });
+
+  topupConfirmBtn.addEventListener('click', function(){
+    var passcode = topupVoucherInput.value.trim();
+    if (passcode !== 'ujang99') {
+      topupFeedback.textContent = '❌ Kode voucher salah. Top up gagal!';
+      topupFeedback.className = 'modal-feedback error';
+      return;
+    }
+    
+    window.UR99.credit += selectedTopupAmount;
+    window.renderAllCredits();
+    
+    topupFeedback.textContent = '✅ Top Up ' + window.formatRupiah(selectedTopupAmount) + ' berhasil! Kredit sekarang: ' + window.formatRupiah(window.UR99.credit) + '.';
+    topupFeedback.className = 'modal-feedback success';
+    topupVoucherInput.value = '';
+  });
+
+  // ---- Cairkan Dana ----
+  var withdrawOverlay = document.getElementById('withdrawOverlay');
+  var openWithdrawBtn = document.getElementById('openWithdrawBtn');
+  var closeWithdrawBtn = document.getElementById('closeWithdrawBtn');
+  var bankGrid = document.getElementById('bankGrid');
+  var withdrawAmountGrid = document.getElementById('withdrawAmountGrid');
+  var withdrawCustomInput = document.getElementById('withdrawCustomInput');
+  var withdrawConfirmBtn = document.getElementById('withdrawConfirmBtn');
+  var withdrawFeedback = document.getElementById('withdrawFeedback');
+
+  var selectedBank = null;
+
+  function resetWithdrawSelections(){
+    selectedBank = null;
+    withdrawCustomInput.value = '';
+    var bankChips = bankGrid.querySelectorAll('.bank-chip');
+    for (var i=0;i<bankChips.length;i++){ bankChips[i].classList.remove('selected'); }
+    var amtChips = withdrawAmountGrid.querySelectorAll('.amount-chip');
+    for (var j=0;j<amtChips.length;j++){ amtChips[j].classList.remove('selected'); }
+  }
+
+  openWithdrawBtn.addEventListener('click', function(){
+    withdrawFeedback.textContent = '';
+    withdrawFeedback.className = 'modal-feedback';
+    openModal(withdrawOverlay);
+  });
+  closeWithdrawBtn.addEventListener('click', function(){ closeModal(withdrawOverlay); });
+  withdrawOverlay.addEventListener('click', function(e){ if (e.target === withdrawOverlay) closeModal(withdrawOverlay); });
+
+  bankGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('.bank-chip');
+    if (!btn) return;
+    var chips = bankGrid.querySelectorAll('.bank-chip');
+    for (var i=0;i<chips.length;i++){ chips[i].classList.remove('selected'); }
+    btn.classList.add('selected');
+    selectedBank = btn.getAttribute('data-bank');
+  });
+
+  withdrawAmountGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('.amount-chip');
+    if (!btn) return;
+    var chips = withdrawAmountGrid.querySelectorAll('.amount-chip');
+    for (var i=0;i<chips.length;i++){ chips[i].classList.remove('selected'); }
+    btn.classList.add('selected');
+    withdrawCustomInput.value = btn.getAttribute('data-amount');
+  });
+
+  withdrawCustomInput.addEventListener('input', function(){
+    var chips = withdrawAmountGrid.querySelectorAll('.amount-chip');
+    for (var i=0;i<chips.length;i++){ chips[i].classList.remove('selected'); }
+  });
+
+  withdrawConfirmBtn.addEventListener('click', function(){
+    if (!selectedBank){
+      withdrawFeedback.textContent = 'Pilih bank atau e-wallet tujuan terlebih dahulu.';
+      withdrawFeedback.className = 'modal-feedback error';
+      return;
+    }
+    var amount = parseInt(withdrawCustomInput.value, 10);
+    if (!amount || isNaN(amount) || amount < WITHDRAW_MIN){
+      withdrawFeedback.textContent = 'Nominal pencairan minimal ' + window.formatRupiah(WITHDRAW_MIN) + '.';
+      withdrawFeedback.className = 'modal-feedback error';
+      return;
+    }
+    if (amount > window.UR99.credit){
+      withdrawFeedback.textContent = 'Kredit tidak cukup. Saldo Anda saat ini ' + window.formatRupiah(window.UR99.credit) + '.';
+      withdrawFeedback.className = 'modal-feedback error';
+      return;
+    }
+    window.UR99.credit -= amount;
+    window.renderAllCredits();
+    withdrawFeedback.textContent = '✅ Pencairan ' + window.formatRupiah(amount) + ' ke ' + selectedBank + ' berhasil (simulasi). Sisa kredit: ' + window.formatRupiah(window.UR99.credit) + '.';
+    withdrawFeedback.className = 'modal-feedback success';
+    resetWithdrawSelections();
+  });
+
+})();
+</script>
+
+<!-- ===================== LOGIKA SLOT ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var SYMBOLS = ['🍒','🍋','🍇','⭐','🔔','7️⃣'];
+  var WEIGHTS = {
+    '🍒': 30,
+    '🍋': 25,
+    '🍇': 18,
+    '⭐': 14,
+    '🔔': 9,
+    '7️⃣': 4
+  };
+  var PAYOUT_3 = {
+    '🍒': 10,
+    '🍋': 8,
+    '🍇': 12,
+    '⭐': 15,
+    '🔔': 20,
+    '7️⃣': 50
+  };
+
+  var SYMBOL_HEIGHT = 90;
+
+  function isMobile(){ return window.innerWidth <= 420; }
+
+  function weightedRandomSymbol(){
+    var total = 0;
+    for (var k in WEIGHTS) total += WEIGHTS[k];
+    var r = Math.random() * total;
+    for (var k2 in WEIGHTS){
+      if (r < WEIGHTS[k2]) return k2;
+      r -= WEIGHTS[k2];
+    }
+    return SYMBOLS[0];
+  }
+
+  function buildStripSequence(finalSymbol, length){
+    var seq = [];
+    for (var i=0;i<length;i++){
+      seq.push(weightedRandomSymbol());
+    }
+    seq.push(finalSymbol);
+    seq.push(weightedRandomSymbol());
+    return seq;
+  }
+
+  var bet = 10000;
+  var BET_MIN = 10000;
+  var BET_MAX = 100000;
+  var spinning = false;
+  var autoRunning = false;
+  var autoStopRequested = false;
+
+  var lastWinEl = document.getElementById('lastWinValue');
+  var slotBetInput = document.getElementById('slotBetInput');
+  var slotBetMaxBtn = document.getElementById('slotBetMaxBtn');
+  var messageEl = document.getElementById('message');
+  var spinBtn = document.getElementById('spinBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var autoCountSelect = document.getElementById('autoCountSelect');
+  var autoStatusEl = document.getElementById('autoStatus');
+  var reelWindows = document.querySelectorAll('#gameSlot .reel-window');
+
+  var strips = [
+    document.getElementById('strip0'),
+    document.getElementById('strip1'),
+    document.getElementById('strip2')
+  ];
+
+  function getBetValue() {
+    var val = parseInt(slotBetInput.value, 10);
+    if (isNaN(val) || val < 10000) {
+      val = 10000;
+    }
+    if (val > 100000) {
+      val = 100000;
+    }
+    if (val > window.UR99.credit) {
+      val = Math.max(10000, window.UR99.credit);
+    }
+    slotBetInput.value = val;
+    bet = val;
+    return val;
+  }
+
+  function renderBet(){
+    slotBetInput.value = bet;
+  }
+  function renderLastWin(v){ lastWinEl.textContent = window.formatRupiah(v); }
+
+  function setMessage(text, cls){
+    messageEl.textContent = text;
+    messageEl.className = 'message-bar' + (cls ? ' ' + cls : '');
+  }
+
+  function initStripDisplay(stripEl, symbol){
+    var symHeight = isMobile() ? 70 : SYMBOL_HEIGHT;
+    stripEl.innerHTML = '';
+    stripEl.style.transition = 'none';
+    stripEl.style.transform = 'translateY(-' + symHeight + 'px)';
+
+    var above = weightedRandomSymbol();
+    var topSymbol = weightedRandomSymbol();
+    var below = weightedRandomSymbol();
+    [above, topSymbol, symbol, below].forEach(function(sym){
+      var div = document.createElement('div');
+      div.className = 'symbol';
+      div.style.height = symHeight + 'px';
+      div.textContent = sym;
+      stripEl.appendChild(div);
+    });
+  }
+  initStripDisplay(strips[0], '🍒');
+  initStripDisplay(strips[1], '🍋');
+  initStripDisplay(strips[2], '⭐');
+
+  function spinReel(stripEl, finalSymbol, durationMs, delayMs){
+    return new Promise(function(resolve){
+      setTimeout(function(){
+        var symHeight = isMobile() ? 70 : SYMBOL_HEIGHT;
+        var seqLength = 24;
+        var sequence = buildStripSequence(finalSymbol, seqLength);
+
+        stripEl.innerHTML = '';
+        sequence.forEach(function(sym){
+          var div = document.createElement('div');
+          div.className = 'symbol';
+          div.style.height = symHeight + 'px';
+          div.textContent = sym;
+          stripEl.appendChild(div);
+        });
+
+        stripEl.style.transition = 'none';
+        stripEl.style.transform = 'translateY(0px)';
+
+        // eslint-disable-next-line no-unused-expressions
+        stripEl.offsetHeight;
+
+        var finalIndex = sequence.length - 2;
+        var finalOffset = (finalIndex * symHeight) - symHeight;
+
+        requestAnimationFrame(function(){
+          stripEl.style.transition = 'transform ' + durationMs + 'ms cubic-bezier(0.17, 0.67, 0.1, 1)';
+          stripEl.style.transform = 'translateY(-' + finalOffset + 'px)';
+        });
+
+        setTimeout(resolve, durationMs + 60);
+      }, delayMs);
+    });
+  }
+
+  function evaluateWin(symbolsResult, betAmount){
+    var a = symbolsResult[0], b = symbolsResult[1], c = symbolsResult[2];
+
+    if (a === b && b === c){
+      var mult = PAYOUT_3[a] || 0;
+      return { amount: betAmount * mult, type: (a === '7️⃣') ? 'jackpot' : 'triple', symbol: a, mult: mult };
+    }
+    var cherryCount = symbolsResult.filter(function(s){ return s === '🍒'; }).length;
+    if (cherryCount === 2){
+      return { amount: betAmount * 2, type: 'pair', symbol: '🍒', mult: 2 };
+    }
+    return { amount: 0, type: 'none', symbol: null, mult: 0 };
+  }
+
+  function doSpin(){
+    return new Promise(function(resolveSpin){
+      if (spinning){ resolveSpin({ skipped:true }); return; }
+      if (window.UR99.credit < bet){
+        setMessage('Kredit tidak cukup — kurangi taruhan atau lakukan Top Up', '');
+        resolveSpin({ insufficientCredit:true });
+        return;
+      }
+
+      spinning = true;
+      setControlsEnabled(false);
+
+      window.UR99.credit -= bet;
+      window.renderAllCredits();
+      renderLastWin(0);
+      setMessage('Menggulung...', '');
+
+      reelWindows.forEach(function(w){ w.classList.remove('win-flash'); });
+
+      var results = [weightedRandomSymbol(), weightedRandomSymbol(), weightedRandomSymbol()];
+
+      var p0 = spinReel(strips[0], results[0], 900, 0);
+      var p1 = spinReel(strips[1], results[1], 1150, 150);
+      var p2 = spinReel(strips[2], results[2], 1400, 300);
+
+      Promise.all([p0, p1, p2]).then(function(){
+        var result = evaluateWin(results, bet);
+
+        if (result.amount > 0){
+          window.UR99.credit += result.amount;
+          window.renderAllCredits();
+          renderLastWin(result.amount);
+          reelWindows.forEach(function(w){ w.classList.add('win-flash'); });
+
+          if (result.type === 'jackpot'){
+            setMessage('🎉 JACKPOT 777! Menang ' + window.formatRupiah(result.amount) + '! 🎉', 'jackpot');
+          } else if (result.type === 'triple'){
+            setMessage('Menang! Tiga ' + result.symbol + ' beruntun — +' + window.formatRupiah(result.amount), 'win');
+          } else {
+            setMessage('Menang kecil! Sepasang ' + result.symbol + ' — +' + window.formatRupiah(result.amount), 'win');
+          }
+        } else {
+          setMessage('Coba lagi — putar sekali lagi!', '');
+        }
+
+        spinning = false;
+        if (!autoRunning){
+          setControlsEnabled(true);
+        }
+
+        if (window.UR99.credit < BET_MIN && !autoRunning){
+          setMessage('Kredit habis. Gunakan fitur Top Up untuk menambah kredit.', '');
+        }
+
+        resolveSpin({ result: result, creditAfter: window.UR99.credit });
+      });
+    });
+  }
+
+  function setControlsEnabled(enabled){
+    spinBtn.disabled = !enabled;
+    slotBetInput.disabled = !enabled;
+    slotBetMaxBtn.disabled = !enabled;
+    autoCountSelect.disabled = !enabled;
+  }
+
+  var AUTO_GAP_MS = 450;
+
+  function setAutoButtonRunningState(isRunning){
+    autoBtn.classList.toggle('running', isRunning);
+    autoBtn.textContent = isRunning ? 'HENTIKAN AUTO' : 'MULAI AUTO';
+  }
+
+  function runAutoSpin(totalRequested, isInfinite){
+    autoRunning = true;
+    autoStopRequested = false;
+    setAutoButtonRunningState(true);
+    spinBtn.disabled = true;
+    slotBetInput.disabled = true;
+    slotBetMaxBtn.disabled = true;
+    autoCountSelect.disabled = true;
+
+    var spinsDone = 0;
+
+    function statusText(){
+      if (isInfinite){
+        return 'Auto-spin berjalan — putaran ke-' + (spinsDone) + ' (berhenti otomatis jika kredit habis)';
+      }
+      return 'Auto-spin berjalan — putaran ' + spinsDone + ' dari ' + totalRequested;
+    }
+
+    function step(){
+      if (autoStopRequested){
+        finishAuto('Auto-spin dihentikan setelah ' + spinsDone + ' putaran.');
+        return;
+      }
+      if (!isInfinite && spinsDone >= totalRequested){
+        finishAuto('Auto-spin selesai — total ' + spinsDone + ' putaran.');
+        return;
+      }
+      if (window.UR99.credit < bet){
+        finishAuto('Auto-spin berhenti — kredit tidak cukup untuk taruhan saat ini.');
+        return;
+      }
+
+      doSpin().then(function(outcome){
+        spinsDone++;
+        autoStatusEl.textContent = statusText();
+
+        if (outcome && outcome.insufficientCredit){
+          finishAuto('Auto-spin berhenti — kredit habis setelah ' + spinsDone + ' putaran.');
+          return;
+        }
+
+        setTimeout(step, AUTO_GAP_MS);
+      });
+    }
+
+    function finishAuto(message){
+      autoRunning = false;
+      autoStopRequested = false;
+      setAutoButtonRunningState(false);
+      setControlsEnabled(true);
+      autoStatusEl.textContent = message;
+    }
+
+    autoStatusEl.textContent = statusText();
+    step();
+  }
+
+  function stopAutoSpin(){
+    if (!autoRunning) return;
+    autoStopRequested = true;
+  }
+
+  slotBetInput.addEventListener('blur', function(){
+    getBetValue();
+  });
+
+  slotBetMaxBtn.addEventListener('click', function(){
+    if (spinning || autoRunning) return;
+    var maxBet = Math.min(100000, window.UR99.credit);
+    bet = Math.max(10000, maxBet);
+    renderBet();
+  });
+
+  spinBtn.addEventListener('click', function(){
+    if (autoRunning) return;
+    doSpin();
+  });
+
+  autoBtn.addEventListener('click', function(){
+    if (autoRunning){
+      stopAutoSpin();
+      return;
+    }
+    if (spinning) return;
+    bet = getBetValue();
+    if (window.UR99.credit < bet){
+      setMessage('Kredit tidak cukup — kurangi taruhan atau lakukan Top Up', '');
+      return;
+    }
+    var selected = autoCountSelect.value;
+    var isInfinite = (selected === 'infinite');
+    var total = isInfinite ? 0 : parseInt(selected, 10);
+    runAutoSpin(total, isInfinite);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.code === 'Space'){
+      var slotActive = document.getElementById('gameSlot').classList.contains('active');
+      if (!slotActive) return;
+      e.preventDefault();
+      if (!autoRunning) doSpin();
+    }
+  });
+
+  var toggleBtn = document.getElementById('paytableToggle');
+  var panel = document.getElementById('paytablePanel');
+  toggleBtn.addEventListener('click', function(){
+    panel.classList.toggle('open');
+    toggleBtn.textContent = panel.classList.contains('open')
+      ? 'Sembunyikan tabel pembayaran'
+      : 'Lihat tabel pembayaran lengkap';
+  });
+
+  renderBet();
+})();
+</script>
+
+<!-- ===================== LOGIKA SPACEMAN ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById('smCanvas');
+  var ctx = canvas.getContext('2d');
+  var overlayEl = document.getElementById('smMultiplierOverlay');
+  var statusEl = document.getElementById('smStatus');
+  var historyEl = document.getElementById('smHistory');
+  var smBetInput = document.getElementById('smBetInput');
+  var smBetMaxBtn = document.getElementById('smBetMaxBtn');
+  var actionBtn = document.getElementById('smActionBtn');
+  var autoToggle = document.getElementById('smAutoToggle');
+  var autoTarget = document.getElementById('smAutoTarget');
+  var lastWinEl = document.getElementById('smLastWinValue');
+
+  var BET_MIN = 10000, BET_MAX = 100000;
+  var bet = 10000;
+  var phase = 'betting'; // betting | flying | crashed
+  var crashPoint = 1;
+  var currentMultiplier = 1;
+  var roundStartTime = 0;
+  var playerIn = false;
+  var playerCashedOut = false;
+  var rafId = null;
+  var bettingTimer = null;
+  var curvePoints = [];
+  var GROWTH_RATE = 0.00020;
+
+  function getBetValue() {
+    var val = parseInt(smBetInput.value, 10);
+    if (isNaN(val) || val < 10000) {
+      val = 10000;
+    }
+    if (val > 100000) {
+      val = 100000;
+    }
+    if (val > window.UR99.credit) {
+      val = Math.max(10000, window.UR99.credit);
+    }
+    smBetInput.value = val;
+    bet = val;
+    return val;
+  }
+
+  function renderBet(){ smBetInput.value = bet; }
+  function renderLastWin(v){ lastWinEl.textContent = window.formatRupiah(v); }
+
+  smBetInput.addEventListener('blur', function(){
+    if (!playerIn && phase === 'betting') {
+      getBetValue();
+    }
+  });
+
+  smBetMaxBtn.addEventListener('click', function(){
+    if (playerIn || phase !== 'betting') return;
+    var maxBet = Math.min(100000, window.UR99.credit);
+    bet = Math.max(10000, maxBet);
+    renderBet();
+  });
+
+  function generateCrashPoint(){
+    var r = Math.random();
+    if (r < 0.03) return 1.00; // sedikit kemungkinan meledak langsung di 1.00x
+    var raw = 1 / (1 - r);
+    var crash = raw * 0.97; // house edge kecil
+    if (crash > 30) crash = 30 + Math.random() * 20;
+    return Math.round(crash * 100) / 100;
+  }
+
+  function addHistoryChip(value){
+    var chip = document.createElement('div');
+    chip.className = 'sm-chip ' + (value < 2 ? 'low' : (value < 10 ? 'mid' : 'high'));
+    chip.textContent = value.toFixed(2) + 'x';
+    historyEl.insertBefore(chip, historyEl.firstChild);
+    while (historyEl.children.length > 20){
+      historyEl.removeChild(historyEl.lastChild);
+    }
+  }
+
+  function drawGraph(){
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (var gy=0; gy<h; gy+=36){
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(w, gy);
+      ctx.stroke();
+    }
+
+    if (curvePoints.length < 2) return;
+
+    var maxM = Math.max(2, currentMultiplier * 1.15);
+    var windowSize = 140;
+    var stepX = w / windowSize;
+    var startIdx = Math.max(0, curvePoints.length - windowSize);
+
+    ctx.beginPath();
+    for (var i=startIdx; i<curvePoints.length; i++){
+      var x = (i - startIdx) * stepX;
+      var y = h - (curvePoints[i] / maxM) * (h - 20) - 10;
+      if (i === startIdx) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, '#2ee6c5');
+    grad.addColorStop(1, '#ff2e7e');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = 'rgba(255,46,126,0.6)';
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    var lastX = (curvePoints.length - 1 - startIdx) * stepX;
+    var lastY = h - (currentMultiplier / maxM) * (h - 20) - 10;
+    ctx.font = '22px sans-serif';
+    ctx.fillText('🚀', lastX - 10, lastY + 8);
+  }
+
+  function startBettingPhase(){
+    phase = 'betting';
+    playerIn = false;
+    playerCashedOut = false;
+    currentMultiplier = 1;
+    curvePoints = [];
+    overlayEl.textContent = '1.00x';
+    overlayEl.classList.remove('crashed');
+    drawGraph();
+    actionBtn.disabled = false;
+    actionBtn.textContent = 'PASANG TARUHAN';
+    actionBtn.classList.remove('cashout-mode');
+
+    smBetInput.disabled = false;
+    smBetMaxBtn.disabled = false;
+    getBetValue();
+
+    var countdown = 5;
+    statusEl.textContent = 'Putaran baru dalam ' + countdown + 's — pasang taruhan sekarang';
+    clearInterval(bettingTimer);
+    bettingTimer = setInterval(function(){
+      countdown--;
+      if (countdown <= 0){
+        clearInterval(bettingTimer);
+        startFlight();
+      } else {
+        statusEl.textContent = 'Putaran baru dalam ' + countdown + 's — pasang taruhan sekarang';
+      }
+    }, 1000);
+  }
+
+  function placeBet(){
+    if (phase !== 'betting' || playerIn) return;
+    bet = getBetValue();
+    if (window.UR99.credit < bet){
+      statusEl.textContent = 'Kredit tidak cukup — kurangi taruhan atau lakukan Top Up';
+      return;
+    }
+    window.UR99.credit -= bet;
+    window.renderAllCredits();
+    playerIn = true;
+    playerCashedOut = false;
+    renderLastWin(0);
+    actionBtn.textContent = 'TARUHAN TERPASANG (' + window.formatRupiah(bet) + ') — tunggu lepas landas';
+    actionBtn.disabled = true;
+
+    smBetInput.disabled = true;
+    smBetMaxBtn.disabled = true;
+  }
+
+  function startFlight(){
+    phase = 'flying';
+    crashPoint = generateCrashPoint();
+    roundStartTime = performance.now();
+    statusEl.textContent = 'Roket lepas landas! 🚀';
+
+    smBetInput.disabled = true;
+    smBetMaxBtn.disabled = true;
+
+    if (playerIn){
+      actionBtn.disabled = false;
+      actionBtn.textContent = 'AMBIL UNTUNG (1.00x)';
+      actionBtn.classList.add('cashout-mode');
+    } else {
+      actionBtn.disabled = true;
+      actionBtn.textContent = 'TUNGGU PUTARAN BERIKUTNYA';
+      actionBtn.classList.remove('cashout-mode');
+    }
+
+    rafId = requestAnimationFrame(flightTick);
+  }
+
+  function flightTick(now){
+    var elapsed = now - roundStartTime;
+    currentMultiplier = Math.pow(Math.E, GROWTH_RATE * elapsed);
+
+    if (currentMultiplier >= crashPoint){
+      currentMultiplier = crashPoint;
+      overlayEl.textContent = crashPoint.toFixed(2) + 'x';
+      crash();
+      return;
+    }
+
+    overlayEl.textContent = currentMultiplier.toFixed(2) + 'x';
+    curvePoints.push(currentMultiplier);
+    drawGraph();
+
+    if (playerIn && !playerCashedOut){
+      var potential = Math.floor(bet * currentMultiplier - bet);
+      actionBtn.textContent = 'AMBIL UNTUNG (' + currentMultiplier.toFixed(2) + 'x) +' + window.formatRupiah(potential);
+
+      if (autoToggle.checked){
+        var target = parseFloat(autoTarget.value) || 0;
+        if (target >= 1.01 && currentMultiplier >= target){
+          cashOut();
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(flightTick);
+  }
+
+  function cashOut(){
+    if (!playerIn || playerCashedOut || phase !== 'flying') return;
+    playerCashedOut = true;
+    var winAmount = Math.round(bet * currentMultiplier);
+    window.UR99.credit += winAmount;
+    window.renderAllCredits();
+    renderLastWin(winAmount);
+    actionBtn.disabled = true;
+    actionBtn.textContent = 'UNTUNG DIAMBIL @ ' + currentMultiplier.toFixed(2) + 'x (+' + window.formatRupiah(winAmount) + ')';
+    statusEl.textContent = 'Anda berhasil ambil untung di ' + currentMultiplier.toFixed(2) + 'x!';
+  }
+
+  function crash(){
+    phase = 'crashed';
+    if (rafId) cancelAnimationFrame(rafId);
+    overlayEl.classList.add('crashed');
+    overlayEl.textContent = '💥 ' + crashPoint.toFixed(2) + 'x';
+    statusEl.textContent = 'Meledak di ' + crashPoint.toFixed(2) + 'x!';
+
+    if (playerIn && !playerCashedOut){
+      actionBtn.textContent = 'KALAH — meledak di ' + crashPoint.toFixed(2) + 'x';
+    }
+    actionBtn.disabled = true;
+    actionBtn.classList.remove('cashout-mode');
+
+    addHistoryChip(crashPoint);
+
+    setTimeout(startBettingPhase, 2200);
+  }
+
+  actionBtn.addEventListener('click', function(){
+    if (phase === 'betting' && !playerIn){
+      placeBet();
+    } else if (phase === 'flying' && playerIn && !playerCashedOut){
+      cashOut();
+    }
+  });
+
+  renderBet();
+  startBettingPhase();
+})();
+</script>
+
+<!-- ===================== LOGIKA BLACKJACK ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var dealerHandEl = document.getElementById('bjDealerHand');
+  var playerHandEl = document.getElementById('bjPlayerHand');
+  var dealerTotalEl = document.getElementById('bjDealerTotal');
+  var playerTotalEl = document.getElementById('bjPlayerTotal');
+  var messageEl = document.getElementById('bjMessage');
+  var bjBetInput = document.getElementById('bjBetInput');
+  var bjBetMaxBtn = document.getElementById('bjBetMaxBtn');
+  var dealBtn = document.getElementById('bjDealBtn');
+  var actionsEl = document.getElementById('bjActions');
+  var hitBtn = document.getElementById('bjHitBtn');
+  var standBtn = document.getElementById('bjStandBtn');
+  var doubleBtn = document.getElementById('bjDoubleBtn');
+  var lastWinEl = document.getElementById('bjLastWinValue');
+
+  var BET_MIN = 10000, BET_MAX = 100000, BET_STEP = 10000;
+  var bet = 10000;
+  var deck = [];
+  var playerHand = [];
+  var dealerHand = [];
+  var inRound = false;
+  var currentBet = 0;
+
+  var SUITS = ['♠','♥','♦','♣'];
+  var RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+
+  function freshDeck(){
+    var d = [];
+    for (var n=0; n<4; n++){
+      SUITS.forEach(function(s){
+        RANKS.forEach(function(r){
+          d.push({ rank:r, suit:s });
+        });
+      });
+    }
+    for (var i=d.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = d[i]; d[i]=d[j]; d[j]=tmp;
+    }
+    return d;
+  }
+
+  function drawCard(){
+    if (deck.length < 10){ deck = freshDeck(); }
+    return deck.pop();
+  }
+
+  function cardValue(card){
+    if (card.rank === 'A') return 11;
+    if (card.rank === 'J' || card.rank === 'Q' || card.rank === 'K') return 10;
+    return parseInt(card.rank, 10);
+  }
+
+  function handTotal(hand){
+    var total = 0, aces = 0;
+    hand.forEach(function(c){
+      total += cardValue(c);
+      if (c.rank === 'A') aces++;
+    });
+    while (total > 21 && aces > 0){ total -= 10; aces--; }
+    return total;
+  }
+
+  function isSoft(hand){
+    var total = 0, aces = 0;
+    hand.forEach(function(c){ total += cardValue(c); if (c.rank === 'A') aces++; });
+    return aces > 0 && total <= 21;
+  }
+
+  function renderCard(card, faceDown){
+    var div = document.createElement('div');
+    if (faceDown){
+      div.className = 'card back';
+      div.textContent = 'UR99';
+      return div;
+    }
+    var isRed = (card.suit === '♥' || card.suit === '♦');
+    div.className = 'card' + (isRed ? ' red' : '');
+    var top = document.createElement('div');
+    top.textContent = card.rank + card.suit;
+    var bottom = document.createElement('div');
+    bottom.className = 'suit-bottom';
+    bottom.textContent = card.rank + card.suit;
+    div.appendChild(top);
+    div.appendChild(bottom);
+    return div;
+  }
+
+  function renderHands(revealDealer){
+    playerHandEl.innerHTML = '';
+    playerHand.forEach(function(c){ playerHandEl.appendChild(renderCard(c, false)); });
+    playerTotalEl.innerHTML = 'Total: <b>' + handTotal(playerHand) + '</b>' + (isSoft(playerHand) ? ' (soft)' : '');
+
+    dealerHandEl.innerHTML = '';
+    dealerHand.forEach(function(c, idx){
+      var hide = (!revealDealer && idx === 1);
+      dealerHandEl.appendChild(renderCard(c, hide));
+    });
+    if (revealDealer){
+      dealerTotalEl.innerHTML = 'Total: <b>' + handTotal(dealerHand) + '</b>';
+    } else if (dealerHand.length){
+      dealerTotalEl.innerHTML = 'Total: <b>' + cardValue(dealerHand[0]) + ' + ?</b>';
+    }
+  }
+
+  function setMessage(text, cls){
+    messageEl.textContent = text;
+    messageEl.className = 'message-bar' + (cls ? ' ' + cls : '');
+  }
+
+  function getBetValue() {
+    var val = parseInt(bjBetInput.value, 10);
+    if (isNaN(val) || val < 10000) {
+      val = 10000;
+    }
+    if (val > 100000) {
+      val = 100000;
+    }
+    if (val > window.UR99.credit) {
+      val = Math.max(10000, window.UR99.credit);
+    }
+    bjBetInput.value = val;
+    bet = val;
+    return val;
+  }
+
+  function renderBet(){ bjBetInput.value = bet; }
+  function renderLastWin(v){ lastWinEl.textContent = window.formatRupiah(v); }
+
+  bjBetInput.addEventListener('blur', function(){
+    if (!inRound) {
+      getBetValue();
+    }
+  });
+
+  bjBetMaxBtn.addEventListener('click', function(){
+    if (inRound) return;
+    var maxBet = Math.min(100000, window.UR99.credit);
+    bet = Math.max(10000, maxBet);
+    renderBet();
+  });
+
+  function startRound(){
+    if (inRound) return;
+    bet = getBetValue();
+    if (window.UR99.credit < bet){
+      setMessage('Kredit tidak cukup — kurangi taruhan atau lakukan Top Up', '');
+      return;
+    }
+    inRound = true;
+    currentBet = bet;
+    window.UR99.credit -= currentBet;
+    window.renderAllCredits();
+    renderLastWin(0);
+
+    bjBetInput.disabled = true;
+    bjBetMaxBtn.disabled = true;
+
+    playerHand = [drawCard(), drawCard()];
+    dealerHand = [drawCard(), drawCard()];
+
+    renderHands(false);
+    dealBtn.style.display = 'none';
+    actionsEl.style.display = 'flex';
+    doubleBtn.disabled = (window.UR99.credit < currentBet);
+    hitBtn.disabled = false;
+    standBtn.disabled = false;
+
+    var playerBJ = (handTotal(playerHand) === 21);
+    var dealerBJ = (handTotal(dealerHand) === 21);
+
+    if (playerBJ || dealerBJ){
+      renderHands(true);
+      actionsEl.style.display = 'none';
+      if (playerBJ && dealerBJ){
+        window.UR99.credit += currentBet;
+        window.renderAllCredits();
+        setMessage('Push — sama-sama Blackjack!', '');
+      } else if (playerBJ){
+        var win = Math.round(currentBet * 2.5);
+        window.UR99.credit += win;
+        window.renderAllCredits();
+        renderLastWin(win);
+        setMessage('🎉 BLACKJACK! Menang ' + window.formatRupiah(win) + '!', 'jackpot');
+      } else {
+        setMessage('Dealer Blackjack — Anda kalah.', '');
+      }
+      endRound();
+      return;
+    }
+
+    setMessage('Ambil kartu atau berhenti?', '');
+  }
+
+  function endRound(){
+    inRound = false;
+    dealBtn.style.display = 'block';
+    dealBtn.textContent = 'BAGIKAN LAGI';
+    actionsEl.style.display = 'none';
+    bjBetInput.disabled = false;
+    bjBetMaxBtn.disabled = false;
+  }
+
+  function playerBust(){
+    renderHands(true);
+    setMessage('Bust! Total ' + handTotal(playerHand) + ' — Anda kalah.', '');
+    endRound();
+  }
+
+  hitBtn.addEventListener('click', function(){
+    if (!inRound) return;
+    playerHand.push(drawCard());
+    renderHands(false);
+    doubleBtn.disabled = true; // tidak bisa gandakan setelah ambil kartu
+    var total = handTotal(playerHand);
+    if (total > 21){
+      playerBust();
+    } else if (total === 21){
+      dealerPlay();
+    }
+  });
+
+  standBtn.addEventListener('click', function(){
+    if (!inRound) return;
+    dealerPlay();
+  });
+
+  doubleBtn.addEventListener('click', function(){
+    if (!inRound || doubleBtn.disabled) return;
+    if (window.UR99.credit < currentBet) return;
+    window.UR99.credit -= currentBet;
+    window.renderAllCredits();
+    currentBet *= 2;
+    playerHand.push(drawCard());
+    renderHands(false);
+    var total = handTotal(playerHand);
+    if (total > 21){
+      playerBust();
+    } else {
+      dealerPlay();
+    }
+  });
+
+  function dealerPlay(){
+    actionsEl.style.display = 'none';
+    renderHands(true);
+    function step(){
+      var total = handTotal(dealerHand);
+      if (total < 17){
+        setTimeout(function(){
+          dealerHand.push(drawCard());
+          renderHands(true);
+          step();
+        }, 500);
+      } else {
+        settle();
+      }
+    }
+    setTimeout(step, 500);
+  }
+
+  function settle(){
+    var playerTotal = handTotal(playerHand);
+    var dealerTotal = handTotal(dealerHand);
+    var amount = currentBet;
+
+    if (dealerTotal > 21){
+      var win1 = amount * 2;
+      window.UR99.credit += win1;
+      window.renderAllCredits();
+      renderLastWin(win1);
+      setMessage('Dealer bust di ' + dealerTotal + '! Anda menang ' + window.formatRupiah(win1) + '.', 'win');
+    } else if (playerTotal > dealerTotal){
+      var win2 = amount * 2;
+      window.UR99.credit += win2;
+      window.renderAllCredits();
+      renderLastWin(win2);
+      setMessage('Anda menang! ' + playerTotal + ' vs ' + dealerTotal + ' — +' + window.formatRupiah(win2), 'win');
+    } else if (playerTotal === dealerTotal){
+      window.UR99.credit += amount;
+      window.renderAllCredits();
+      setMessage('Push — seri di ' + playerTotal + '. Taruhan dikembalikan.', '');
+    } else {
+      setMessage('Dealer menang ' + dealerTotal + ' vs ' + playerTotal + '.', '');
+    }
+    endRound();
+  }
+
+  dealBtn.addEventListener('click', startRound);
+
+  deck = freshDeck();
+  renderBet();
+})();
+</script>
+
+<!-- ===================== LOGIKA PLINKO ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById('plinkoCanvas');
+  var ctx = canvas.getContext('2d');
+  var messageEl = document.getElementById('plinkoMessage');
+  var plinkoBetInput = document.getElementById('plinkoBetInput');
+  var plinkoBetMaxBtn = document.getElementById('plinkoBetMaxBtn');
+  var actionBtn = document.getElementById('plinkoActionBtn');
+  var riskSelect = document.getElementById('plinkoRiskSelect');
+  var rowsSelect = document.getElementById('plinkoRowsSelect');
+  var autoCountSelect = document.getElementById('plinkoAutoCountSelect');
+  var autoBtn = document.getElementById('plinkoAutoBtn');
+  var autoStatusEl = document.getElementById('plinkoAutoStatus');
+  var lastWinEl = document.getElementById('plinkoLastWinValue');
+
+  var BET_MIN = 10000, BET_MAX = 100000, BET_STEP = 10000;
+  var bet = 10000;
+
+  var activeBalls = [];
+  var pegHits = {}; // key: "r,p", value: animation frames remaining
+  var binHits = {}; // key: index, value: animation frames remaining
+
+  var rows = parseInt(rowsSelect.value, 10);
+  var risk = riskSelect.value;
+  var multipliers = [];
+
+  var autoRunning = false;
+  var autoStopRequested = false;
+  var autoDropTimer = null;
+
+  function getPlinkoMultipliers(rows, risk) {
+    var mults = [];
+    var mid = rows / 2;
+    for (var i = 0; i <= rows; i++) {
+      var d = Math.abs(i - mid) / mid;
+      var val;
+      if (risk === 'low') {
+        var edge = 4.0 + (rows - 8) * 0.8;
+        val = 0.7 + (edge - 0.7) * Math.pow(d, 1.8);
+        if (val < 1.0 && d > 0.2) val = 1.0 + (val - 1.0) * 1.5;
+      } else if (risk === 'medium') {
+        var edge = 13.0 + (rows - 8) * 5.0;
+        val = 0.4 + (edge - 0.4) * Math.pow(d, 2.5);
+      } else {
+        var edge = 29.0 * Math.pow(1.5, rows - 8);
+        val = 0.2 + (edge - 0.2) * Math.pow(d, 3.5);
+      }
+      val = Math.round(val * 10) / 10;
+      if (val < 0.2) val = 0.2;
+      mults.push(val);
+    }
+    return mults;
+  }
+
+  function updateMultipliers() {
+    multipliers = getPlinkoMultipliers(rows, risk);
+  }
+
+  function getBetValue() {
+    var val = parseInt(plinkoBetInput.value, 10);
+    if (isNaN(val) || val < 10000) {
+      val = 10000;
+    }
+    if (val > 100000) {
+      val = 100000;
+    }
+    if (val > window.UR99.credit) {
+      val = Math.max(10000, window.UR99.credit);
+    }
+    plinkoBetInput.value = val;
+    bet = val;
+    return val;
+  }
+
+  function renderBet(){
+    plinkoBetInput.value = bet;
+  }
+
+  function renderLastWin(v){
+    lastWinEl.textContent = window.formatRupiah(v);
+  }
+
+  plinkoBetInput.addEventListener('blur', function(){
+    if (!autoRunning) {
+      getBetValue();
+    }
+  });
+
+  plinkoBetMaxBtn.addEventListener('click', function(){
+    if (autoRunning) return;
+    var maxBet = Math.min(100000, window.UR99.credit);
+    bet = Math.max(10000, maxBet);
+    renderBet();
+  });
+
+  rowsSelect.addEventListener('change', function(){
+    if (autoRunning) return;
+    rows = parseInt(this.value, 10);
+    updateMultipliers();
+  });
+
+  riskSelect.addEventListener('change', function(){
+    if (autoRunning) return;
+    risk = this.value;
+    updateMultipliers();
+  });
+
+  // Canvas coordinates constants
+  var canvasWidth = canvas.width;
+  var canvasHeight = canvas.height;
+  var topMargin = 50;
+  var bottomMargin = 50;
+
+  function getPegSpacing() {
+    return (canvasWidth - 40) / (rows + 1);
+  }
+  function getRowSpacing() {
+    return (canvasHeight - topMargin - bottomMargin) / rows;
+  }
+
+  function generatePlinkoPath() {
+    var path = [];
+    var centerX = canvasWidth / 2;
+    var pegSpacing = getPegSpacing();
+    var rowSpacing = getRowSpacing();
+
+    path.push({ x: centerX, y: topMargin - rowSpacing * 0.8 });
+
+    var p = 1;
+    for (var r = 0; r < rows; r++) {
+      var pegX = centerX + (p - (r + 2) / 2) * pegSpacing;
+      var pegY = topMargin + r * rowSpacing;
+      path.push({ x: pegX, y: pegY, r: r, p: p });
+
+      var dir = Math.random() < 0.5 ? 0 : 1;
+      if (dir === 1) {
+        p++;
+      }
+    }
+
+    var binIndex = p - 1;
+    var binWidth = canvasWidth / (rows + 1);
+    var binX = binIndex * binWidth + binWidth / 2;
+    var binY = canvasHeight - bottomMargin + 15;
+
+    path.push({ x: binX, y: binY });
+
+    return { path: path, binIndex: binIndex };
+  }
+
+  function triggerPegHit(r, p) {
+    pegHits[r + ',' + p] = 10;
+  }
+
+  function triggerBinHit(idx) {
+    binHits[idx] = 12;
+  }
+
+  function dropBall() {
+    bet = getBetValue();
+    if (window.UR99.credit < bet) {
+      messageEl.textContent = 'Kredit tidak cukup — kurangi taruhan atau lakukan Top Up';
+      messageEl.className = 'message-bar';
+      stopPlinkoAuto();
+      return false;
+    }
+
+    window.UR99.credit -= bet;
+    window.renderAllCredits();
+    messageEl.textContent = 'Menggelinding...';
+    messageEl.className = 'message-bar';
+
+    var pathData = generatePlinkoPath();
+    var ballColor = '#ffc145';
+    if (risk === 'low') ballColor = '#2ee6c5';
+    else if (risk === 'high') ballColor = '#ff2e7e';
+
+    activeBalls.push({
+      path: pathData.path,
+      binIndex: pathData.binIndex,
+      step: 0,
+      t: 0,
+      speed: 0.05,
+      bet: bet,
+      color: ballColor,
+      history: []
+    });
+
+    return true;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    var pegSpacing = getPegSpacing();
+    var rowSpacing = getRowSpacing();
+    var centerX = canvasWidth / 2;
+
+    var binWidth = canvasWidth / (rows + 1);
+    var binY = canvasHeight - bottomMargin + 10;
+    var binHeight = 30;
+
+    for (var i = 0; i <= rows; i++) {
+      var mult = multipliers[i] || 1;
+      var binX = i * binWidth;
+
+      var color = '#ff2e7e';
+      if (mult < 1.0) color = 'rgba(255, 255, 255, 0.2)';
+      else if (mult < 2.0) color = '#2ee6c5';
+      else if (mult < 5.0) color = '#ffc145';
+
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.12;
+
+      var scaleY = 0;
+      if (binHits[i] > 0) {
+        scaleY = 2;
+        binHits[i]--;
+      }
+
+      ctx.fillRect(binX + 2, binY + scaleY, binWidth - 4, binHeight);
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = binHits[i] > 0 ? 3 : 1.5;
+      ctx.strokeRect(binX + 2, binY + scaleY, binWidth - 4, binHeight);
+
+      ctx.fillStyle = mult < 1.0 ? '#8c8478' : '#fff';
+      var fontSize = rows > 12 ? '9px' : '11px';
+      ctx.font = 'bold ' + fontSize + ' monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(mult + 'x', binX + binWidth / 2, binY + binHeight / 2 + scaleY);
+    }
+
+    for (var r = 0; r < rows; r++) {
+      var pegY = topMargin + r * rowSpacing;
+      for (var p = 0; p <= r + 2; p++) {
+        var pegX = centerX + (p - (r + 2) / 2) * pegSpacing;
+
+        var hitFrames = pegHits[r + ',' + p];
+        var radius = 3.2;
+        var glow = 0;
+        if (hitFrames > 0) {
+          radius = 5.0;
+          glow = hitFrames / 10;
+          pegHits[r + ',' + p]--;
+        }
+
+        if (glow > 0) {
+          ctx.shadowColor = '#fff';
+          ctx.shadowBlur = 12 * glow;
+          ctx.fillStyle = '#fff';
+        } else {
+          ctx.fillStyle = '#8c8478';
+        }
+
+        ctx.beginPath();
+        ctx.arc(pegX, pegY, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (var b = activeBalls.length - 1; b >= 0; b--) {
+      var ball = activeBalls[b];
+      ball.t += ball.speed;
+
+      if (ball.t >= 1.0) {
+        ball.t = 0;
+        ball.step++;
+
+        if (ball.step < rows) {
+          var currentPeg = ball.path[ball.step];
+          triggerPegHit(currentPeg.r, currentPeg.p);
+        }
+
+        if (ball.step >= rows) {
+          var mult = multipliers[ball.binIndex] || 0;
+          var payout = Math.round(ball.bet * mult);
+          window.UR99.credit += payout;
+          window.renderAllCredits();
+          renderLastWin(payout);
+          triggerBinHit(ball.binIndex);
+
+          if (mult > 1.0) {
+            messageEl.textContent = 'Menang! Multiplier ' + mult + 'x — +' + window.formatRupiah(payout);
+            messageEl.className = 'message-bar win';
+          } else if (mult === 1.0) {
+            messageEl.textContent = 'Kembali Modal — +Rp10.000';
+            messageEl.className = 'message-bar';
+          } else {
+            messageEl.textContent = 'Multiplier ' + mult + 'x — +' + window.formatRupiah(payout);
+            messageEl.className = 'message-bar';
+          }
+
+          activeBalls.splice(b, 1);
+          continue;
+        }
+      }
+
+      var p1 = ball.path[ball.step];
+      var p2 = ball.path[ball.step + 1];
+
+      if (p1 && p2) {
+        var t = ball.t;
+        var ballX = p1.x + (p2.x - p1.x) * (3 * t * t - 2 * t * t * t);
+        var ballY = p1.y + (p2.y - p1.y) * t * t;
+
+        ball.history.push({ x: ballX, y: ballY });
+        if (ball.history.length > 5) {
+          ball.history.shift();
+        }
+
+        for (var h = 0; h < ball.history.length; h++) {
+          var hPos = ball.history[h];
+          var trailAlpha = (h + 1) / (ball.history.length + 1) * 0.35;
+          var trailRadius = (h + 1) / (ball.history.length + 1) * 5.2;
+
+          ctx.fillStyle = ball.color;
+          ctx.globalAlpha = trailAlpha;
+          ctx.beginPath();
+          ctx.arc(hPos.x, hPos.y, trailRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1.0;
+
+        ctx.fillStyle = '#fff';
+        ctx.shadowColor = ball.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  function setPlinkoControlsEnabled(enabled) {
+    actionBtn.disabled = !enabled;
+    riskSelect.disabled = !enabled;
+    rowsSelect.disabled = !enabled;
+    autoCountSelect.disabled = !enabled;
+    plinkoBetInput.disabled = !enabled;
+    plinkoBetMaxBtn.disabled = !enabled;
+  }
+
+  function startPlinkoAuto(totalCount, isInfinite) {
+    autoRunning = true;
+    autoStopRequested = false;
+    setPlinkoControlsEnabled(false);
+    autoBtn.textContent = 'HENTIKAN AUTO';
+    autoBtn.className = 'auto-btn running';
+
+    var dropsDone = 0;
+    function statusText() {
+      if (isInfinite) return 'Auto-drop berjalan — ke-' + dropsDone + ' (berhenti jika kredit habis)';
+      return 'Auto-drop berjalan — bola ' + dropsDone + ' dari ' + totalCount;
+    }
+
+    autoStatusEl.textContent = statusText();
+
+    function step() {
+      if (autoStopRequested) {
+        finishPlinkoAuto('Auto-drop dihentikan setelah ' + dropsDone + ' bola.');
+        return;
+      }
+      if (!isInfinite && dropsDone >= totalCount) {
+        finishPlinkoAuto('Auto-drop selesai — total ' + dropsDone + ' bola.');
+        return;
+      }
+
+      var success = dropBall();
+      if (!success) {
+        finishPlinkoAuto('Auto-drop berhenti — kredit tidak cukup.');
+        return;
+      }
+
+      dropsDone++;
+      autoStatusEl.textContent = statusText();
+      
+      autoDropTimer = setTimeout(step, 450);
+    }
+
+    step();
+  }
+
+  function stopPlinkoAuto() {
+    if (!autoRunning) return;
+    autoStopRequested = true;
+  }
+
+  function finishPlinkoAuto(msg) {
+    autoRunning = false;
+    autoStopRequested = false;
+    setPlinkoControlsEnabled(true);
+    autoBtn.textContent = 'MULAI AUTO';
+    autoBtn.className = 'auto-btn';
+    autoStatusEl.textContent = msg;
+    if (autoDropTimer) clearTimeout(autoDropTimer);
+  }
+
+  actionBtn.addEventListener('click', function(){
+    if (autoRunning) return;
+    dropBall();
+  });
+
+  autoBtn.addEventListener('click', function(){
+    if (autoRunning) {
+      stopPlinkoAuto();
+      return;
+    }
+    var countVal = autoCountSelect.value;
+    var isInfinite = countVal === 'infinite';
+    var count = isInfinite ? 0 : parseInt(countVal, 10);
+    startPlinkoAuto(count, isInfinite);
+  });
+
+  window.triggerPlinkoResize = function() {
+    updateMultipliers();
+  };
+
+  updateMultipliers();
+  renderBet();
+  requestAnimationFrame(draw);
+
+})();
+</script>
+
+<!-- ===================== LOGIKA MINES ===================== -->
+<script>
+(function(){
+  "use strict";
+
+  var gridSelect = document.getElementById('minesGridSelect');
+  var bombSelect = document.getElementById('minesBombSelect');
+  var gridEl = document.getElementById('minesGrid');
+  var screenEl = document.getElementById('minesScreen');
+  var messageEl = document.getElementById('minesMessage');
+  var minesBetInput = document.getElementById('minesBetInput');
+  var minesBetMaxBtn = document.getElementById('minesBetMaxBtn');
+  var actionBtn = document.getElementById('minesActionBtn');
+  var lastWinEl = document.getElementById('minesLastWinValue');
+
+  var BET_MIN = 10000, BET_MAX = 100000, BET_STEP = 10000;
+  var bet = 10000;
+
+  var gridSize = parseInt(gridSelect.value, 10);
+  var totalTiles = gridSize * gridSize;
+  var minesCount = 3;
+
+  var gameActive = false;
+  var tilesData = [];
+  var diamondsRevealed = 0;
+  var currentBet = 0;
+
+  function getMinesMultiplier(tiles, mines, revealed) {
+    var rtp = 0.98;
+    var diamonds = tiles - mines;
+    if (revealed > diamonds || revealed <= 0) return 1.0;
+
+    var val = 1.0;
+    for (var i = 0; i < revealed; i++) {
+      val *= (tiles - i) / (diamonds - i);
+    }
+    return Math.round(val * rtp * 100) / 100;
+  }
+
+  function getBetValue() {
+    var val = parseInt(minesBetInput.value, 10);
+    if (isNaN(val) || val < 10000) {
+      val = 10000;
+    }
+    if (val > 100000) {
+      val = 100000;
+    }
+    if (val > window.UR99.credit) {
+      val = Math.max(10000, window.UR99.credit);
+    }
+    minesBetInput.value = val;
+    bet = val;
+    return val;
+  }
+
+  function renderBet() {
+    minesBetInput.value = bet;
+  }
+
+  function renderLastWin(v) {
+    lastWinEl.textContent = window.formatRupiah(v);
+  }
+
+  minesBetInput.addEventListener('blur', function(){
+    if (!gameActive) {
+      getBetValue();
+    }
+  });
+
+  minesBetMaxBtn.addEventListener('click', function(){
+    if (gameActive) return;
+    var maxBet = Math.min(100000, window.UR99.credit);
+    bet = Math.max(10000, maxBet);
+    renderBet();
+  });
+
+  function populateBombOptions() {
+    bombSelect.innerHTML = '';
+    var maxMines = totalTiles - 1;
+    var defaultVal = 3;
+    if (gridSize === 3) defaultVal = 2;
+    else if (gridSize === 4) defaultVal = 3;
+    else defaultVal = 5;
+
+    for (var i = 1; i <= maxMines; i++) {
+      var opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = i + ' Ranjau';
+      if (i === defaultVal) opt.selected = true;
+      bombSelect.appendChild(opt);
+    }
+    minesCount = parseInt(bombSelect.value, 10);
+  }
+
+  function buildGrid() {
+    gridEl.innerHTML = '';
+    gridEl.style.gridTemplateColumns = 'repeat(' + gridSize + ', 1fr)';
+    tilesData = [];
+    diamondsRevealed = 0;
+
+    for (var i = 0; i < totalTiles; i++) {
+      var tile = document.createElement('div');
+      tile.className = 'mines-tile';
+      tile.setAttribute('data-index', i);
+      tile.textContent = '?';
+      gridEl.appendChild(tile);
+
+      tilesData.push({
+        isMine: false,
+        revealed: false,
+        element: tile
+      });
+    }
+  }
+
+  gridSelect.addEventListener('change', function(){
+    if (gameActive) return;
+    gridSize = parseInt(this.value, 10);
+    totalTiles = gridSize * gridSize;
+    populateBombOptions();
+    buildGrid();
+  });
+
+  bombSelect.addEventListener('change', function(){
+    if (gameActive) return;
+    minesCount = parseInt(this.value, 10);
+  });
+
+  function revealBoard(hitMineIndex) {
+    tilesData.forEach(function(tile, idx) {
+      if (tile.revealed) return;
+      tile.revealed = true;
+      tile.element.classList.add('disabled');
+
+      if (tile.isMine) {
+        tile.element.textContent = '💣';
+        if (idx === hitMineIndex) {
+          tile.element.className = 'mines-tile revealed-bomb';
+        } else {
+          tile.element.className = 'mines-tile revealed-mine-hidden';
+        }
+      } else {
+        tile.element.textContent = '💎';
+        tile.element.className = 'mines-tile revealed-mine-hidden';
+        tile.element.style.opacity = '0.4';
+      }
+    });
+  }
+
+  function clickTile(idx) {
+    if (!gameActive) return;
+    var tile = tilesData[idx];
+    if (tile.revealed) return;
+
+    tile.revealed = true;
+    tile.element.classList.add('revealed');
+
+    if (tile.isMine) {
+      tile.element.textContent = '💣';
+      tile.element.className = 'mines-tile revealed-bomb';
+      
+      screenEl.classList.add('shake');
+      setTimeout(function(){ screenEl.classList.remove('shake'); }, 300);
+
+      messageEl.textContent = '💥 BOOM! Anda menabrak ranjau. Taruhan ' + window.formatRupiah(currentBet) + ' hangus.';
+      messageEl.className = 'message-bar';
+
+      revealBoard(idx);
+      endMinesGame(false);
+    } else {
+      tile.element.textContent = '💎';
+      tile.element.className = 'mines-tile revealed-diamond';
+
+      diamondsRevealed++;
+      var mult = getMinesMultiplier(totalTiles, minesCount, diamondsRevealed);
+      var currentWinnings = Math.round(currentBet * mult);
+
+      messageEl.textContent = '💎 Aman! Berlian ditemukan. Multiplier: ' + mult + 'x';
+      messageEl.className = 'message-bar win';
+
+      actionBtn.textContent = 'AMBIL UNTUNG (' + window.formatRupiah(currentWinnings) + ')';
+      actionBtn.disabled = false;
+      actionBtn.classList.add('cashout-mode');
+
+      var totalDiamonds = totalTiles - minesCount;
+      if (diamondsRevealed === totalDiamonds) {
+        messageEl.textContent = '🎉 Luar Biasa! Semua berlian (' + totalDiamonds + ') ditemukan!';
+        cashOutMines();
+      }
+    }
+  }
+
+  function startMinesGame() {
+    bet = getBetValue();
+    if (window.UR99.credit < bet) {
+      messageEl.textContent = 'Kredit tidak cukup — kurangi taruhan atau lakukan Top Up';
+      messageEl.className = 'message-bar';
+      return;
+    }
+
+    gameActive = true;
+    currentBet = bet;
+    diamondsRevealed = 0;
+    renderLastWin(0);
+
+    window.UR99.credit -= currentBet;
+    window.renderAllCredits();
+
+    gridSelect.disabled = true;
+    bombSelect.disabled = true;
+    minesBetInput.disabled = true;
+    minesBetMaxBtn.disabled = true;
+
+    buildGrid();
+
+    var minesPlaced = 0;
+    while (minesPlaced < minesCount) {
+      var randIdx = Math.floor(Math.random() * totalTiles);
+      if (!tilesData[randIdx].isMine) {
+        tilesData[randIdx].isMine = true;
+        minesPlaced++;
+      }
+    }
+
+    messageEl.textContent = 'Mines dimulai! Klik kotak untuk mencari berlian.';
+    messageEl.className = 'message-bar';
+
+    actionBtn.textContent = 'AMBIL UNTUNG (0x)';
+    actionBtn.disabled = true;
+    actionBtn.classList.remove('cashout-mode');
+  }
+
+  function cashOutMines() {
+    if (!gameActive || diamondsRevealed === 0) return;
+    var mult = getMinesMultiplier(totalTiles, minesCount, diamondsRevealed);
+    var winAmount = Math.round(currentBet * mult);
+
+    window.UR99.credit += winAmount;
+    window.renderAllCredits();
+    renderLastWin(winAmount);
+
+    messageEl.textContent = '✅ Berhasil! Anda mengambil untung sebesar ' + window.formatRupiah(winAmount) + ' (Multiplier: ' + mult + 'x).';
+    messageEl.className = 'message-bar win';
+
+    revealBoard(-1);
+    endMinesGame(true);
+  }
+
+  function endMinesGame(isWin) {
+    gameActive = false;
+    gridSelect.disabled = false;
+    bombSelect.disabled = false;
+    minesBetInput.disabled = false;
+    minesBetMaxBtn.disabled = false;
+
+    actionBtn.textContent = 'PASANG TARUHAN';
+    actionBtn.disabled = false;
+    actionBtn.classList.remove('cashout-mode');
+  }
+
+  actionBtn.addEventListener('click', function(){
+    if (gameActive) {
+      cashOutMines();
+    } else {
+      startMinesGame();
+    }
+  });
+
+  gridEl.addEventListener('click', function(e){
+    var tile = e.target.closest('.mines-tile');
+    if (!tile || !gameActive) return;
+    var idx = parseInt(tile.getAttribute('data-index'), 10);
+    clickTile(idx);
+  });
+
+  populateBombOptions();
+  buildGrid();
+  renderBet();
+
+})();
+</script>
+
+</body>
+</html>
